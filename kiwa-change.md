@@ -7,7 +7,7 @@ The skill infers the mode from your request. Trigger phrases: "correct course", 
 | | `course` | `retro` |
 |---|---|---|
 | Use when | a requirement changed, a build hit a wall the plan didn't foresee, or blocked stories and deferred items point at a plan problem | an epic or milestone is finished |
-| Not for | one story's local problem ([kiwa-build](kiwa-build.md)) | an unfinished epic (it asks first) |
+| Not for | one story's local problem ([kiwa-build](kiwa-build)) | an unfinished epic (it asks first) |
 | Writes | `plan/changes/{date}-{slug}.md`, then approved edits | the epic's `retro.md`; approved pitfalls in `AGENTS.md` |
 
 Example prompts to your agent (illustrative):
@@ -19,7 +19,7 @@ kiwa-change retro   E2
 kiwa-change retro   E2 --auto
 ```
 
-`scout` workers gather evidence; the orchestrator judges and writes ([roles](Orchestrator-and-Cost-Tiers.md)), replying in the [KISS shape](KISS-Style.md).
+`scout` workers gather evidence; the orchestrator judges and writes ([roles](Orchestrator-and-Cost-Tiers)), replying in the [KISS shape](KISS-Style).
 
 ## course
 
@@ -29,8 +29,8 @@ kiwa-change retro   E2 --auto
 4. **Smallest sufficient response**, with the reason:
    - adjust stories only;
    - amend SPEC / UX / ARCHITECTURE, then stories;
-   - re-plan one epic ([kiwa-plan](kiwa-plan.md)), or add / split / drop an epic in `epics.yaml`;
-   - stop and rethink (back to [kiwa-intent](kiwa-intent.md)).
+   - re-plan one epic ([kiwa-plan](kiwa-plan)), or add / split / drop an epic in `epics.yaml`;
+   - stop and rethink (back to [kiwa-intent](kiwa-intent)).
 5. **Proposal.** One file, presented once as a whole. You approve, edit, or drop items. Nothing changes before that.
 6. **Apply** the approved edits:
    - log each in the affected doc's Decision Log: `change — {gist} — see changes/{file}`;
@@ -39,7 +39,7 @@ kiwa-change retro   E2 --auto
    - new stories take the next free id in their epic, with a stub file;
    - it ends with one recommended next step.
 
-If an edit touches a story's frozen intent, `check` errors (`story/frozen-changed`) until it is unlocked and re-frozen ([Frozen Intent and Guards](Frozen-Intent-and-Guards.md)).
+If an edit touches a story's frozen intent, `check` errors (`story/frozen-changed`) until it is unlocked and re-frozen ([Frozen Intent and Guards](Frozen-Intent-and-Guards)).
 
 ### Proposal skeleton (illustrative)
 
@@ -66,14 +66,14 @@ Class: new requirement. Response: amend SPEC, then stories.
 
 ### Contract change
 
-The fast path when a lane needs a seam changed in a multi-lane epic whose CONTRACTS.md is frozen. A lane never patches contracts locally; [kiwa-build](kiwa-build.md) halts and asks for this instead.
+The fast path when a lane needs a seam changed in a multi-lane epic whose CONTRACTS.md is frozen. A lane never patches contracts locally; [kiwa-build](kiwa-build) halts and asks for this instead.
 
 - The proposal names the seam, the change (types, value rules, fake, fixture values, contract test) and every lane and story affected.
 - The owner of each affected lane says yes (or you do, for them).
 - On approval it adds one `<E>-C<n>` story, e.g. `E2-C1`: a story file plus a `stories.yaml` entry with `lane: shared`, `checkpoint: spec`, ahead of the stories that need it.
 - It logs the change in CONTRACTS.md's Change Log; every lane then rebases.
 
-See [Parallel Teams](Parallel-Teams.md).
+See [Parallel Teams](Parallel-Teams).
 
 ## retro
 
@@ -82,7 +82,7 @@ Judges the finished work against the evidence it left, not memory. **Every findi
 **Short retro for a one-story epic.** The orchestrator reads the story's Review Triage Log, Spec Change Log and Implementation Notes, the epic's `deferred.md` and `metrics --epic <E> --json` itself: no `scout` workers, no analysis round. `retro.md` is a one-line verdict (the exit-evidence rule below still applies), one table of at most 8 findings with sources, at most 5 actions and at most 3 pitfalls. Run it in a mid-tier session. A full retro on a one-story epic only when you ask.
 
 1. **Scope.** The epic you name; else the most recent `done` epic, or the active one with every story `done`. Unfinished stories: it says so and asks whether to proceed.
-2. **Gather evidence** with parallel `scout` workers; each digest line carries a source reference, and the orchestrator re-opens the source of any line it turns into a finding. Sources: each story's Review Triage Log, Spec Change Log, `review_loops` and Implementation Notes ([Review and Triage](Review-and-Triage.md)); the epic's `deferred.md`; `git log` and diff stats for the epic's commits; the SPEC capabilities and ADs it covered.
+2. **Gather evidence** with parallel `scout` workers; each digest line carries a source reference, and the orchestrator re-opens the source of any line it turns into a finding. Sources: each story's Review Triage Log, Spec Change Log, `review_loops` and Implementation Notes ([Review and Triage](Review-and-Triage)); the epic's `deferred.md`; `git log` and diff stats for the epic's commits; the SPEC capabilities and ADs it covered.
 3. **Analyze** for patterns no single story shows: recurring finding types, loopbacks and amendments, drift from an AD or capability, urgent deferred items, seam problems (multi-lane), complexity creep (`kiss.md` §A), cost and review quality, and whether the epic meets its capabilities' success lines.
 4. **Verdict:** accept, accept with follow-ups, or not accepted (naming what is missing).
 5. **Pitfalls**, then **write** `retro.md` (below).
@@ -93,7 +93,7 @@ Judges the finished work against the evidence it left, not memory. **Every findi
 node _kiwa/bin/kiwa.js metrics --epic E2 --json
 ```
 
-Run it instead of counting by hand. It covers `done` stories only ([CLI Plan Tooling](CLI-Plan-Tooling.md)).
+Run it instead of counting by hand. It covers `done` stories only ([CLI Plan Tooling](CLI-Plan-Tooling)).
 
 | Figure | Reading |
 |---|---|
@@ -121,7 +121,7 @@ From the epic's `deferred.md` (append-only). Items that became urgent are promot
 
 ### Write and hand off
 
-`retro.md` holds the verdict, findings with sources and action items. Each action is a concrete edit with an owner: a story or epic, an AD amendment, a convention, an approved pitfall, a promoted deferred item. It marks the epic `done` in `epics.yaml` and EPIC.md if it isn't already, goes over the actions with you and applies the approved ones. Next: [kiwa-plan](kiwa-plan.md) on the next epic. If the plan itself proves wrong, it switches to `course`.
+`retro.md` holds the verdict, findings with sources and action items. Each action is a concrete edit with an owner: a story or epic, an AD amendment, a convention, an approved pitfall, a promoted deferred item. It marks the epic `done` in `epics.yaml` and EPIC.md if it isn't already, goes over the actions with you and applies the approved ones. Next: [kiwa-plan](kiwa-plan) on the next epic. If the plan itself proves wrong, it switches to `course`.
 
 `--auto`: scope comes from the invocation, no discussion, every assumption is recorded in the retro file, and nothing is applied. Actions and pitfalls are listed as proposed.
 
@@ -149,8 +149,8 @@ Accept with follow-ups. Exit evidence: `search_e2e` green on `main` at a1b2c3d.
 
 ## See also
 
-- [kiwa-plan](kiwa-plan.md): re-plans an epic after `course`, plans the next one after `retro`.
-- [Parallel Teams](Parallel-Teams.md): seams, CONTRACTS.md, `<E>-C<n>`.
-- [Review and Triage](Review-and-Triage.md): the verdicts and routes a retro counts.
-- [CLI Plan Tooling](CLI-Plan-Tooling.md): `metrics` and `check`.
-- [Artifacts and Layout](Artifacts-and-Layout.md): where `plan/changes/` and `retro.md` live.
+- [kiwa-plan](kiwa-plan): re-plans an epic after `course`, plans the next one after `retro`.
+- [Parallel Teams](Parallel-Teams): seams, CONTRACTS.md, `<E>-C<n>`.
+- [Review and Triage](Review-and-Triage): the verdicts and routes a retro counts.
+- [CLI Plan Tooling](CLI-Plan-Tooling): `metrics` and `check`.
+- [Artifacts and Layout](Artifacts-and-Layout): where `plan/changes/` and `retro.md` live.

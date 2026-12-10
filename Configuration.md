@@ -28,9 +28,9 @@ Defined in `kiwa/src/module.yaml`. A flag skips its question; re-installing offe
 | `kiwa.style` | Default working style | `kiss` | `--style` | 1 |
 | `kiwa.prose` | Wording rules for replies and documents | `plain` | `--set prose=ste80` | 1 |
 
-- Folder answers are stored as `{project-root}/docs`; skills replace `{project-root}`. KIWA reads the input folder and never writes to it. The two folders must differ, and both are created at install. Layout: [Artifacts and Layout](Artifacts-and-Layout.md).
-- `kiss`: simplest code, short docs, replies of 12 lines or fewer. `standard`: same engineering rules, relaxed length caps. See [KISS Style](KISS-Style.md). Values are not validated by the installer.
-- `plain`: no wording rules. `ste80`: simplified technical English, about 80% of ASD-STE100, on top of either style. It is independent of `kiwa.style`. See [KISS Style](KISS-Style.md#optional-wording-rules-ste80).
+- Folder answers are stored as `{project-root}/docs`; skills replace `{project-root}`. KIWA reads the input folder and never writes to it. The two folders must differ, and both are created at install. Layout: [Artifacts and Layout](Artifacts-and-Layout).
+- `kiss`: simplest code, short docs, replies of 12 lines or fewer. `standard`: same engineering rules, relaxed length caps. See [KISS Style](KISS-Style). Values are not validated by the installer.
+- `plain`: no wording rules. `ste80`: simplified technical English, about 80% of ASD-STE100, on top of either style. It is independent of `kiwa.style`. See [KISS Style](KISS-Style#optional-wording-rules-ste80).
 
 ## Orchestration keys
 
@@ -43,11 +43,11 @@ Set by tier selection or `--set`, not by plain questions.
 | `orchestration.tiers.<tool>.mid` | model for implement, test, review, check, research | scout suggestion, else `inherit` |
 | `orchestration.tiers.<tool>.low` | model for scouts | scout suggestion, else `inherit` |
 | `orchestration.escalate` | `true` or `false`: re-run a failed worker one tier up | `true` |
-| `review.max_diff_lines` | [`kiwa-build`](kiwa-build.md) reviews an earlier story of an epic once the diff since the last feature review passes this many changed lines; `0` reviews every story (not written by the installer; set it in `_kiwa/custom/config.toml`) | `1500` |
-| `loop.verify` | list of shell commands [`kiwa-loop`](kiwa-loop.md) runs from the project root at preflight and after every story (not written by the installer; set it in `_kiwa/custom/config.toml`) | unset: `kiwa-loop` refuses to start unless run with `--allow-no-verify` |
+| `review.max_diff_lines` | [`kiwa-build`](kiwa-build) reviews an earlier story of an epic once the diff since the last feature review passes this many changed lines; `0` reviews every story (not written by the installer; set it in `_kiwa/custom/config.toml`) | `1500` |
+| `loop.verify` | list of shell commands [`kiwa-loop`](kiwa-loop) runs from the project root at preflight and after every story (not written by the installer; set it in `_kiwa/custom/config.toml`) | unset: `kiwa-loop` refuses to start unless run with `--allow-no-verify` |
 | `orchestration.primary` | tool ID, informational | first of `claude-code`, `opencode`, `codex` you installed, else your first tool |
 
-`<tool>` is a tool ID (`claude-code`, `codex`, `opencode`, `antigravity-cli`). What the tiers mean: [Orchestrator and Cost Tiers](Orchestrator-and-Cost-Tiers.md). Value syntax per tool: [Supported Tools](Supported-Tools.md#tier-values-per-tool).
+`<tool>` is a tool ID (`claude-code`, `codex`, `opencode`, `antigravity-cli`). What the tiers mean: [Orchestrator and Cost Tiers](Orchestrator-and-Cost-Tiers). Value syntax per tool: [Supported Tools](Supported-Tools#tier-values-per-tool).
 
 What the installer writes (illustrative, from the real generator):
 
@@ -114,7 +114,7 @@ npx kiwa-cli status        # check the effective role → model
 ```
 
 - Each worker's model is written into its role-agent file, so the files must be regenerated. Quick-update renders them from layers 1 and 2 plus your overrides, without copying the overrides into layers 1 and 2.
-- `kiwa-kit` shows role, tier, model and source in one table, flags a stale agent file, and writes personal choices to layer 4 and team choices to layer 3 for you. See [kiwa-kit](kiwa-kit.md).
+- `kiwa-kit` shows role, tier, model and source in one table, flags a stale agent file, and writes personal choices to layer 4 and team choices to layer 3 for you. See [kiwa-kit](kiwa-kit).
 - Custom beats everything. If a `--set` seems ignored, look in `custom/`.
 - `--set` changes the installer-managed answer instead (`--set orchestration.roles.review=top`) and becomes the default next time.
 
@@ -124,7 +124,7 @@ npx kiwa-cli status        # check the effective role → model
 | want new answers or a re-scout (new model, new machine, new tool) | `install --action update` |
 | cloned a repo without your `config.user.toml` | `install --action update` (scouts, sets tiers). Quick-update does not scout: tiers stay `inherit`. |
 
-Details of both actions: [CLI Installer](CLI-Installer.md#update-vs-quick-update).
+Details of both actions: [CLI Installer](CLI-Installer#update-vs-quick-update).
 
 ## Manifests and other files in `_kiwa/`
 
@@ -156,7 +156,7 @@ Do not edit them.
 
 ## See also
 
-- [CLI Installer](CLI-Installer.md) — flags, `--set`, update vs quick-update.
-- [Supported Tools](Supported-Tools.md) — tier syntax and role-agent files per tool.
-- [Orchestrator and Cost Tiers](Orchestrator-and-Cost-Tiers.md) — what top, mid and low do.
-- [kiwa-kit](kiwa-kit.md) — view and change the config from inside the agent.
+- [CLI Installer](CLI-Installer) — flags, `--set`, update vs quick-update.
+- [Supported Tools](Supported-Tools) — tier syntax and role-agent files per tool.
+- [Orchestrator and Cost Tiers](Orchestrator-and-Cost-Tiers) — what top, mid and low do.
+- [kiwa-kit](kiwa-kit) — view and change the config from inside the agent.

@@ -1,6 +1,6 @@
 **Every KIWA skill runs as an orchestrator on your session model; bounded jobs go to cheaper worker subagents, and the orchestrator verifies what they return.**
 
-Cheap workers generate, the expensive model judges. The rules live in `kiwa-kit/orchestration.md`; [kiwa-kit](kiwa-kit.md) shows the resolved values.
+Cheap workers generate, the expensive model judges. The rules live in `kiwa-kit/orchestration.md`; [kiwa-kit](kiwa-kit) shows the resolved values.
 
 ## Roles and default tiers
 
@@ -16,7 +16,7 @@ Cheap workers generate, the expensive model judges. The rules live in `kiwa-kit/
 
 `orchestration.roles.<role>` overrides any row with a tier name (`top`, `mid`, `low`) or a model string.
 
-**The orchestrator is the largest line in a build's bill**, because every worker report and every diff passes through its context. For feature-sized work (the experimental cheap profile in [The KIWA Process](The-KIWA-Process.md); see [Experiment Results](Experiment-Results.md) for what has been measured) run `kiwa-build` and the retro in a session on the mid-tier model, and keep the top tier for `kiwa-intent`, `kiwa-plan` and a `bad_spec` or `intent_gap` loopback.
+**The orchestrator is the largest line in a build's bill**, because every worker report and every diff passes through its context. For feature-sized work (the experimental cheap profile in [The KIWA Process](The-KIWA-Process); see [Experiment Results](Experiment-Results) for what has been measured) run `kiwa-build` and the retro in a session on the mid-tier model, and keep the top tier for `kiwa-intent`, `kiwa-plan` and a `bad_spec` or `intent_gap` loopback.
 
 ## From tier to model
 
@@ -43,7 +43,7 @@ Each run resolves tiers once, in this order:
 | Antigravity CLI (AGY) | preset: `inherit`, `flash_lite`, `flash`, `pro` (Antigravity picks the model) |
 | Codex | model id, optional `#effort`: `gpt-6-luna#high`, `inherit#low` |
 
-Support levels per tool: [Supported Tools](Supported-Tools.md).
+Support levels per tool: [Supported Tools](Supported-Tools).
 
 ## From tier to role agent
 
@@ -100,7 +100,7 @@ A worker prompt holds a one-sentence task, absolute input paths, an output shape
 
 ### When verification-gap findings can be trusted
 
-Triage takes a verification-gap finding as filed, without re-checking, only if that reviewer ran at `top`. Its evidence rules make it read the tests and run the searches it cites. At any lower tier, triage re-opens the cited test and re-runs the cited search. Its `Other findings` are always verified. With the default `review = mid`, gaps are re-verified. See [Review and Triage](Review-and-Triage.md).
+Triage takes a verification-gap finding as filed, without re-checking, only if that reviewer ran at `top`. Its evidence rules make it read the tests and run the searches it cites. At any lower tier, triage re-opens the cited test and re-runs the cited search. Its `Other findings` are always verified. With the default `review = mid`, gaps are re-verified. See [Review and Triage](Review-and-Triage).
 
 ## Measuring the spend
 
@@ -141,7 +141,7 @@ The false-finding rate per lens and per reviewer model shows whether a cheaper r
 
 | Goal | How |
 |---|---|
-| See what is in effect | `npx kiwa-cli status` (role to model per tool), or ask [kiwa-kit](kiwa-kit.md) |
+| See what is in effect | `npx kiwa-cli status` (role to model per tool), or ask [kiwa-kit](kiwa-kit) |
 | See what your machine offers | `npx kiwa-cli scout` (read-only) |
 | Reviewers on the session model | `[orchestration.roles] review = "top"` in `_kiwa/custom/config.toml` (the interactive installer also asks) |
 | Another model for scouts, just for you | `[orchestration.tiers.claude-code] low = "sonnet"` in `_kiwa/custom/config.user.toml` |
@@ -153,8 +153,8 @@ Claude Code: `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` forces one model on every suba
 
 ## See also
 
-- [kiwa-kit](kiwa-kit.md): view and edit the resolved tiers
-- [Configuration](Configuration.md): the `_kiwa/` layers and keys
-- [Review and Triage](Review-and-Triage.md): what the orchestrator verifies and why
-- [CLI Plan Tooling](CLI-Plan-Tooling.md): `metrics` and the other plan commands
-- [Supported Tools](Supported-Tools.md): which tools get worker tiers
+- [kiwa-kit](kiwa-kit): view and edit the resolved tiers
+- [Configuration](Configuration): the `_kiwa/` layers and keys
+- [Review and Triage](Review-and-Triage): what the orchestrator verifies and why
+- [CLI Plan Tooling](CLI-Plan-Tooling): `metrics` and the other plan commands
+- [Supported Tools](Supported-Tools): which tools get worker tiers

@@ -1,6 +1,6 @@
 **KISS is KIWA's default style: build the simplest thing that passes acceptance, write short documents, and reply in a fixed shape of at most 12 lines.**
 
-The rules live in `kiwa-kit/kiss.md`. Every `kiwa-*` skill loads that file on start (see [kiwa-kit](kiwa-kit.md)).
+The rules live in `kiwa-kit/kiss.md`. Every `kiwa-*` skill loads that file on start (see [kiwa-kit](kiwa-kit)).
 
 ## kiss vs standard
 
@@ -42,7 +42,7 @@ Always: bullets and tables, no paragraph longer than 3 sentences, drop any secti
 
 Enforcement is partial:
 
-- `check` **warns** (never fails) when `SPEC.md` is more than 20% over its page cap (about 500 words a page), or a build spec is over its token cap (words times 4/3). For a feature story it applies the doubled cap. See [CLI Plan Tooling](CLI-Plan-Tooling.md).
+- `check` **warns** (never fails) when `SPEC.md` is more than 20% over its page cap (about 500 words a page), or a build spec is over its token cap (words times 4/3). For a feature story it applies the doubled cap. See [CLI Plan Tooling](CLI-Plan-Tooling).
 - The `UX.md`, AD-count and story-description caps are not checked by a script. The skills apply them while writing (for example `kiwa-architecture` stays within the AD cap).
 
 ## The reply shape
@@ -96,7 +96,7 @@ KISS cuts polish, not checks. These stay on in every style:
 - Irreversible steps are still gated.
 - Review still runs.
 
-A quick-and-plain implementation is fine. An unchecked one is not. See [Review and Triage](Review-and-Triage.md) and [Frozen Intent and Guards](Frozen-Intent-and-Guards.md).
+A quick-and-plain implementation is fine. An unchecked one is not. See [Review and Triage](Review-and-Triage) and [Frozen Intent and Guards](Frozen-Intent-and-Guards).
 
 ## Optional wording rules: ste80
 
@@ -136,7 +136,7 @@ In `kiwa-build`, over-engineering found in review counts as a defect. `kiwa-chan
 
 ## See also
 
-- [kiwa-kit](kiwa-kit.md): the skill that holds `kiss.md` and shows the style setting
-- [Review and Triage](Review-and-Triage.md): how `over-engineering:` findings are verified and routed
-- [kiwa-build](kiwa-build.md): the small route and the simplest-approach rule in practice
-- [Artifacts and Layout](Artifacts-and-Layout.md): what the capped documents are
+- [kiwa-kit](kiwa-kit): the skill that holds `kiss.md` and shows the style setting
+- [Review and Triage](Review-and-Triage): how `over-engineering:` findings are verified and routed
+- [kiwa-build](kiwa-build): the small route and the simplest-approach rule in practice
+- [Artifacts and Layout](Artifacts-and-Layout): what the capped documents are

@@ -1,6 +1,6 @@
 **Frozen intent is what the human approved for a story. Hashes make a change visible, a hook blocks most changes, and claims and lanes keep parallel agents apart.**
 
-A building agent must not quietly widen a story, weaken its tests, or edit another lane's code. Prose asks for that; this page covers what enforces it. Flags are in [CLI Plan Tooling](CLI-Plan-Tooling.md).
+A building agent must not quietly widen a story, weaken its tests, or edit another lane's code. Prose asks for that; this page covers what enforces it. Flags are in [CLI Plan Tooling](CLI-Plan-Tooling).
 
 ## What is frozen
 
@@ -55,12 +55,12 @@ Some frontmatter fields change what the build must do as much as the block does:
 
 - `check` reports `story/contract-changed` when one of them changes, in any status. A frozen story without `contract_sha256` (frozen by an older KIWA) gets the warning `story/contract-unhashed`: run `freeze` once to record it.
 - `freeze --unlock` removes both hashes; `freeze` (with or without `--tests`) writes both again.
-- `freeze --story` also refuses while a `Decisions due` row due at the story is `open`, or a `decided` one is not named by a numbered acceptance criterion of the block, so a critical point is in the frozen, test-named part of the story rather than only in a document the freeze does not cover ([kiwa-plan](kiwa-plan.md#decisions-due)).
+- `freeze --story` also refuses while a `Decisions due` row due at the story is `open`, or a `decided` one is not named by a numbered acceptance criterion of the block, so a critical point is in the frozen, test-named part of the story rather than only in a document the freeze does not cover ([kiwa-plan](kiwa-plan#decisions-due)).
 - `status`, `route`, `review_loops`, `metrics` and the logs stay free: the build changes them as it goes.
 
 ### Who approved it
 
-`approved_via` says how much of the block a human saw. `checkpoint`: the human saw the whole block at the build checkpoint. `plan`: the human approved only the plan stub (its Acceptance), and the orchestrator wrote the rest. In a `plan` story the orchestrator tags `[ASSUMPTION]` on every frozen line that says more than the stub, the SPEC, an AD or a human answer. Those lines are frozen against the implementer like the rest, but they are not *settled*: reviewers may challenge them, and triage judges them on the merits ([Review and Triage](Review-and-Triage.md)). This came from an experiment where an unseen line the orchestrator wrote in the block made triage reject a correct finding ([Experiment Results](Experiment-Results.md)).
+`approved_via` says how much of the block a human saw. `checkpoint`: the human saw the whole block at the build checkpoint. `plan`: the human approved only the plan stub (its Acceptance), and the orchestrator wrote the rest. In a `plan` story the orchestrator tags `[ASSUMPTION]` on every frozen line that says more than the stub, the SPEC, an AD or a human answer. Those lines are frozen against the implementer like the rest, but they are not *settled*: reviewers may challenge them, and triage judges them on the merits ([Review and Triage](Review-and-Triage)). This came from an experiment where an unseen line the orchestrator wrote in the block made triage reject a correct finding ([Experiment Results](Experiment-Results)).
 
 `freeze` writes `plan` unless told `--via checkpoint`, and keeps the value already recorded when called again without `--via`.
 
@@ -74,7 +74,7 @@ When a story has `security: true` or an irreversible step, a `test` worker write
 
 - `claim` runs `git update-ref` with `create` on `refs/kiwa/claims/<id>`. The ref points to a blob with the owner and an ISO time. Creation is atomic, so two agents racing for one story cannot both win.
 - Refs live in the shared git directory. Every worktree of one clone sees them.
-- KIWA never pushes, so claims do not cross machines. Teams on separate machines own separate lanes ([Parallel Teams](Parallel-Teams.md)).
+- KIWA never pushes, so claims do not cross machines. Teams on separate machines own separate lanes ([Parallel Teams](Parallel-Teams)).
 - A claim is not a status. Status stays in the story file.
 - `next` lists claimed stories apart and skips them. `check` warns `claims/stale` (story `done` or `retired`) and `claims/unknown`.
 - List them with `claim --list` or `git for-each-ref refs/kiwa/claims/`.
@@ -130,7 +130,7 @@ Off by default. `npx kiwa-cli install --git-hook` (or answer yes when asked) wri
 
 - It never overwrites a pre-commit hook it did not write (the install reports `git:pre-commit skipped`).
 - Whole-plan `check` includes every story's frozen hash and test hashes, so a shell edit to frozen intent cannot be committed unnoticed. Trespass needs `check --story` and is not part of it.
-- `quick-update` keeps the hook. `uninstall` removes it. See [CLI Installer](CLI-Installer.md).
+- `quick-update` keeps the hook. `uninstall` removes it. See [CLI Installer](CLI-Installer).
 
 ## Renegotiating on purpose
 
@@ -154,12 +154,12 @@ node _kiwa/bin/kiwa.js freeze --story E2-1 --tests test/producer.test.js   # lis
 - The implementer never unlocks. It stops and reports.
 - After `story/frozen-changed` or `story/contract-changed`, restore the block or field from the approved version in git. Never re-freeze to make `check` pass.
 - An unseen `[ASSUMPTION]` line (`approved_via: plan`) that review proves wrong was the orchestrator's mistake: it unlocks, corrects the line, logs it in the Spec Change Log and freezes again with `--via plan`, without stopping for the human.
-- A review `intent_gap` reverts the code, goes to the human, and once they agree logs the old and new wording in the Spec Change Log, updates the block, then freezes again ([Review and Triage](Review-and-Triage.md)). The old wording is therefore in the story file as well as in git. That the log comes before the unlock is a rule in the skill: like `--unlock` itself, no tool enforces it.
+- A review `intent_gap` reverts the code, goes to the human, and once they agree logs the old and new wording in the Spec Change Log, updates the block, then freezes again ([Review and Triage](Review-and-Triage)). The old wording is therefore in the story file as well as in git. That the log comes before the unlock is a rule in the skill: like `--unlock` itself, no tool enforces it.
 
 ## See also
 
-- [CLI Plan Tooling](CLI-Plan-Tooling.md): every flag of `freeze`, `claim` and `check`.
-- [kiwa-build](kiwa-build.md): the step order around freezing and the gate.
-- [Parallel Teams](Parallel-Teams.md): lanes, contracts and seams that trespass protects.
-- [Supported Tools](Supported-Tools.md): which tools get the guard hook.
-- [Review and Triage](Review-and-Triage.md): the `intent_gap` and `bad_spec` loopbacks.
+- [CLI Plan Tooling](CLI-Plan-Tooling): every flag of `freeze`, `claim` and `check`.
+- [kiwa-build](kiwa-build): the step order around freezing and the gate.
+- [Parallel Teams](Parallel-Teams): lanes, contracts and seams that trespass protects.
+- [Supported Tools](Supported-Tools): which tools get the guard hook.
+- [Review and Triage](Review-and-Triage): the `intent_gap` and `bad_spec` loopbacks.

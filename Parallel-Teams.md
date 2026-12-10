@@ -15,7 +15,7 @@ Answers go under `## Team` in `EPIC.md`. One builder means one lane. Agents unde
 
 ## Lanes = module ownership
 
-A lane owns modules from the module table in `ARCHITECTURE.md` ([kiwa-architecture](kiwa-architecture.md)), never loose stories. If the table is missing or vague, `kiwa-plan` stops and sends you there first.
+A lane owns modules from the module table in `ARCHITECTURE.md` ([kiwa-architecture](kiwa-architecture)), never loose stories. If the table is missing or vague, `kiwa-plan` stops and sends you there first.
 
 - Lanes = min(people, independent module groups). More people than groups: pair inside a lane.
 - Lanes share no code except the contracts package. Only the composition root knows every lane; it has a named owner.
@@ -92,19 +92,19 @@ fixtures_path: test/fixtures/
 | S-1 | No rows: empty list, never null. Dates: ISO-8601 UTC strings. Ordered by id ascending. Query failure: throws QueryError. |
 ```
 
-**Decisions due** no longer live in `CONTRACTS.md`: from 0.11 every epic, one lane or many, keeps them in its `EPIC.md` ([kiwa-plan](kiwa-plan.md#decisions-due)). A `Decisions due` table in an older full `CONTRACTS.md` is still read, and only produces the `decisions/overdue` warning.
+**Decisions due** no longer live in `CONTRACTS.md`: from 0.11 every epic, one lane or many, keeps them in its `EPIC.md` ([kiwa-plan](kiwa-plan#decisions-due)). A `Decisions due` table in an older full `CONTRACTS.md` is still read, and only produces the `decisions/overdue` warning.
 
 ## Working in parallel
 
 - **Merge after every done story** to the integration branch, not at the end. Status on the integration branch is authoritative; a lane branch may lag. `kiwa-build` reminds you and names any checkpoint the story unblocked.
 - **Claims.** `node _kiwa/bin/kiwa.js claim --story E2-3 --owner agent-a` takes an atomic lock (a git ref); exit 1 means someone holds it. `--release` and `--list` also exist. Claims are shared by all worktrees of one clone and never pushed, so they stop two agents on one machine taking one story. People on separate machines avoid collisions by owning separate lanes.
-- **Trespass check.** `check --story E2-3` diffs files changed since the story's `baseline_commit`. A lane story that touches another lane's `modules`, or the `contracts_path` and `fixtures_path` from CONTRACTS.md, gets `diff/trespass` (error); only lane `shared` may change contracts. Files under `plan/` are ignored; without git it only warns. `kiwa-build` reverts a trespass before review. More in [Frozen intent and guards](Frozen-Intent-and-Guards.md).
+- **Trespass check.** `check --story E2-3` diffs files changed since the story's `baseline_commit`. A lane story that touches another lane's `modules`, or the `contracts_path` and `fixtures_path` from CONTRACTS.md, gets `diff/trespass` (error); only lane `shared` may change contracts. Files under `plan/` are ignored; without git it only warns. `kiwa-build` reverts a trespass before review. More in [Frozen intent and guards](Frozen-Intent-and-Guards).
 
 ## Changing a contract after freeze
 
 When `<E>-0` is done, CONTRACTS.md is `frozen`. A lane story that needs a change halts with a request (`blocked` in `--auto`); it never patches contracts locally.
 
-1. [kiwa-change](kiwa-change.md) `course` writes a proposal in `plan/changes/`: the seam, the change, every affected lane and story.
+1. [kiwa-change](kiwa-change) `course` writes a proposal in `plan/changes/`: the seam, the change, every affected lane and story.
 2. The owner of each affected lane says yes.
 3. One `E2-C1` story (`lane: shared`, `checkpoint: spec`) goes in ahead of the stories that need it. It updates types, fakes, fixtures and contract tests together.
 4. The change is logged in CONTRACTS.md's Change Log. Every lane rebases.
@@ -124,8 +124,8 @@ KIWA is modelled on a real three-lane epic with a contracts-first story. Its int
 
 ## See also
 
-- [kiwa-plan](kiwa-plan.md): how lanes and `<E>-0` are drafted.
-- [kiwa-change](kiwa-change.md): the `course` mode that lands `<E>-C<n>` changes.
-- [Frozen intent and guards](Frozen-Intent-and-Guards.md): claims and trespass in depth.
-- [CLI plan tooling](CLI-Plan-Tooling.md): `check`, `next`, `claim` flags.
-- [Artifacts and layout](Artifacts-and-Layout.md): where `CONTRACTS.md` lives.
+- [kiwa-plan](kiwa-plan): how lanes and `<E>-0` are drafted.
+- [kiwa-change](kiwa-change): the `course` mode that lands `<E>-C<n>` changes.
+- [Frozen intent and guards](Frozen-Intent-and-Guards): claims and trespass in depth.
+- [CLI plan tooling](CLI-Plan-Tooling): `check`, `next`, `claim` flags.
+- [Artifacts and layout](Artifacts-and-Layout): where `CONTRACTS.md` lives.

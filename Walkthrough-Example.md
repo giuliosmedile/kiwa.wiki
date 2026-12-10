@@ -1,6 +1,6 @@
 **Illustrative only: an invented "CSV export" feature in an invented notes app, run on the feature path (intent, plan, build per story, retro).**
 
-Names, hashes, line numbers and token counts are made up. Files, fields and rules match the real templates in `kiwa/skills/*/assets/`. Setup: KIWA installed for Claude Code ([Getting Started](Getting-Started.md)); a support digest saved as `docs/csv-export-request.md`.
+Names, hashes, line numbers and token counts are made up. Files, fields and rules match the real templates in `kiwa/skills/*/assets/`. Setup: KIWA installed for Claude Code ([Getting Started](Getting-Started)); a support digest saved as `docs/csv-export-request.md`.
 
 ## 1. Intent: `kiwa-intent`
 
@@ -120,7 +120,7 @@ Use kiwa-build: E1-1
    | 4 | verification-gap | medium | patch | No test asserts the `Content-Disposition` filename. |
    | 5 | adversarial | false | reject | "Loads all notes into memory": the handler streams from a cursor (`src/db/notes.ts:27`). |
 
-   No `intent_gap` or `bad_spec`, so no revert and `review_loops` stays 0. The amend lands in the Spec Change Log and the code is patched in place. How routes work: [Review and Triage](Review-and-Triage.md).
+   No `intent_gap` or `bad_spec`, so no revert and `review_loops` stays 0. The amend lands in the Spec Change Log and the code is patched in place. How routes work: [Review and Triage](Review-and-Triage).
 
 5. Finish: `## How to review`, the `metrics:` block, `status: done`, a local commit. The story's frontmatter now (trimmed):
 
@@ -177,13 +177,13 @@ Status sets E1 `done`. The retro reads the stories' triage logs, `kiwa metrics -
 
 ## What this run skipped
 
-- Architecture (one process here, nothing built separately) and parallel lanes: [kiwa-architecture](kiwa-architecture.md), [Parallel Teams](Parallel-Teams.md).
-- A requirement changing mid-way: [kiwa-change](kiwa-change.md) in `course` mode.
-- Unattended builds: `kiwa-build --auto`, see [kiwa-build](kiwa-build.md).
+- Architecture (one process here, nothing built separately) and parallel lanes: [kiwa-architecture](kiwa-architecture), [Parallel Teams](Parallel-Teams).
+- A requirement changing mid-way: [kiwa-change](kiwa-change) in `course` mode.
+- Unattended builds: `kiwa-build --auto`, see [kiwa-build](kiwa-build).
 
 ## See also
 
-- [Getting Started](Getting-Started.md): install and the three minimum paths.
-- [The KIWA Process](The-KIWA-Process.md): the same flow, without the example.
-- [Artifacts and Layout](Artifacts-and-Layout.md): where each file in this run lives.
-- [Frozen Intent and Guards](Frozen-Intent-and-Guards.md): what `freeze` and the hook enforce.
+- [Getting Started](Getting-Started): install and the three minimum paths.
+- [The KIWA Process](The-KIWA-Process): the same flow, without the example.
+- [Artifacts and Layout](Artifacts-and-Layout): where each file in this run lives.
+- [Frozen Intent and Guards](Frozen-Intent-and-Guards): what `freeze` and the hook enforce.

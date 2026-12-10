@@ -27,12 +27,12 @@ plan/
     retro.md                      when the epic is done                   kiwa-change
 ```
 
-Epic-scoped decisions (`## Epic decisions` in `EPIC.md`) are written by `kiwa-architecture`. See [Parallel Teams](Parallel-Teams.md) for `CONTRACTS.md`.
+Epic-scoped decisions (`## Epic decisions` in `EPIC.md`) are written by `kiwa-architecture`. See [Parallel Teams](Parallel-Teams) for `CONTRACTS.md`.
 
 ## `docs/` in, `plan/` out
 
 - `docs/` is `core.input_folder` (default `docs`); `plan/` is `core.output_folder` (default `plan`). Wherever a skill says `docs/` or `plan/`, it means these keys.
-- Set them at install (`--input-folder`, `--output-folder`) or in the config ([Configuration](Configuration.md)). They must differ; the installer refuses equal values.
+- Set them at install (`--input-folder`, `--output-folder`) or in the config ([Configuration](Configuration)). They must differ; the installer refuses equal values.
 - Skills never create, edit, move or delete anything in `docs/`. They cite what they used in the `sources:` frontmatter of `SPEC.md` (illustrative: `sources: [docs/brief.md, docs/interview-notes.md]`) or in a Decision Log entry. Large files go to a `scout` worker that returns the load-bearing claims as bullets.
 
 ## Ids
@@ -74,7 +74,7 @@ todo -> draft -> ready -> in-progress -> in-review -> done
 
 - **Epic status** lives in `epics.yaml`, mirrored in `EPIC.md`: `planned` (no stories yet) -> `active` (stories drafted) -> `done` (every non-retired story `done`).
 - `check` warns `epics/ready-to-close` when all stories are done, errors `epics/done-open-stories` if a `done` epic has open ones, and warns `epics/no-exit-evidence` if it has no `## Exit evidence` (an error when the epic has `Decisions due` rows, which must also be `proved` or `accepted`).
-- **Who is building a story now** is a claim, not a status ([Parallel Teams](Parallel-Teams.md#working-in-parallel)).
+- **Who is building a story now** is a claim, not a status ([Parallel Teams](Parallel-Teams#working-in-parallel)).
 - In lane work the copy on the integration branch is authoritative; a lane branch may lag until it merges.
 
 ## Decision Log
@@ -99,7 +99,7 @@ Every planning doc (`SPEC.md`, `UX.md`, `ARCHITECTURE.md`, each `EPIC.md`) ends 
 
 ## `deferred.md` at two levels
 
-Review findings routed `defer` are appended to the epic's `deferred.md`, or to `plan/deferred.md` for ad-hoc or cross-epic work ([Review and triage](Review-and-Triage.md)). Append-only; existing entries are never edited and not deduplicated.
+Review findings routed `defer` are appended to the epic's `deferred.md`, or to `plan/deferred.md` for ad-hoc or cross-epic work ([Review and triage](Review-and-Triage)). Append-only; existing entries are never edited and not deduplicated.
 
 ```
 - source: `review`
@@ -123,8 +123,8 @@ Skills read `SPEC.md` and `ARCHITECTURE.md` whole, so they must not grow without
 
 ## See also
 
-- [Parallel Teams](Parallel-Teams.md): `CONTRACTS.md`, lanes and `<E>-C<n>` changes.
-- [kiwa-plan](kiwa-plan.md): how the epic and story files are drafted.
-- [Configuration](Configuration.md): the keys that rename `docs/` and `plan/`.
-- [CLI plan tooling](CLI-Plan-Tooling.md): `check` and `next` over this tree.
-- [The KIWA process](The-KIWA-Process.md): which skill writes which file, in order.
+- [Parallel Teams](Parallel-Teams): `CONTRACTS.md`, lanes and `<E>-C<n>` changes.
+- [kiwa-plan](kiwa-plan): how the epic and story files are drafted.
+- [Configuration](Configuration): the keys that rename `docs/` and `plan/`.
+- [CLI plan tooling](CLI-Plan-Tooling): `check` and `next` over this tree.
+- [The KIWA process](The-KIWA-Process): which skill writes which file, in order.

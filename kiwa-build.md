@@ -1,6 +1,6 @@
 **`kiwa-build` turns one story, or one freeform request, into reviewed and verified code. One spec file holds the intent, the approach, the review log and the metrics.**
 
-Your session model is the orchestrator: it routes, writes the spec, judges the diff and triages every finding. Cheaper workers do bounded jobs ([Orchestrator and Cost Tiers](Orchestrator-and-Cost-Tiers.md)). It never pushes to a remote.
+Your session model is the orchestrator: it routes, writes the spec, judges the diff and triages every finding. Cheaper workers do bounded jobs ([Orchestrator and Cost Tiers](Orchestrator-and-Cost-Tiers)). It never pushes to a remote.
 
 ## The flow
 
@@ -29,11 +29,11 @@ Interactively, a dirty tree, a mismatched branch or several shippable goals stop
 
 ## 2. Plan
 
-**Seeding.** The story file written by [kiwa-plan](kiwa-plan.md) is the spec. Build keeps its frontmatter and grows the same file from `story-spec-template.md`. The story's `## Acceptance` moves into the Intent, sharpened, not re-derived, and numbered (`- AC-1: Given …`). Build adds `route`, `baseline_commit`, `review_loops`, `review`, `frozen_sha256`, `contract_sha256`, `approved_via`, `frozen_tests`, `security`, `context`, `metrics`. Ad-hoc work starts a fresh template file.
+**Seeding.** The story file written by [kiwa-plan](kiwa-plan) is the spec. Build keeps its frontmatter and grows the same file from `story-spec-template.md`. The story's `## Acceptance` moves into the Intent, sharpened, not re-derived, and numbered (`- AC-1: Given …`). Build adds `route`, `baseline_commit`, `review_loops`, `review`, `frozen_sha256`, `contract_sha256`, `approved_via`, `frozen_tests`, `security`, `context`, `metrics`. Ad-hoc work starts a fresh template file.
 
 **Investigation.** `scout` workers map the code (15 bullets or fewer each); the orchestrator opens what it relies on. The spec's `context:` lists what the implementer reads.
 
-**Decisions due.** `check --story` runs first. A `Decisions due` row in `EPIC.md` that names the story (or its whole epic) and is still `open` is an intent gap found before the build: the orchestrator asks you, with options, and writes your answer into the row (`decided: …` or `accepted: …`); `--auto` sets the story `blocked`. Both routes: the small route skips the checkpoint, not this. A `decided` row becomes an `AC-n` line that cites it, and `freeze` refuses a block without one ([kiwa-plan](kiwa-plan.md#decisions-due)). At finish the row becomes `proved: <test>`.
+**Decisions due.** `check --story` runs first. A `Decisions due` row in `EPIC.md` that names the story (or its whole epic) and is still `open` is an intent gap found before the build: the orchestrator asks you, with options, and writes your answer into the row (`decided: …` or `accepted: …`); `--auto` sets the story `blocked`. Both routes: the small route skips the checkpoint, not this. A `decided` row becomes an `AC-n` line that cites it, and `freeze` refuses a block without one ([kiwa-plan](kiwa-plan#decisions-due)). At finish the row becomes `proved: <test>`.
 
 **Route.** The orchestrator records intent gaps, irreversibles, footprint and trust boundary. Irreversible means a revert of the code would not undo it: a destructive or data-rewriting migration, data deletion, an external side effect, a deploy trigger. An additive migration (new tables, nullable columns or columns with a default, indexes) with a working downgrade is not irreversible. A trust boundary sets `security: true`.
 
@@ -44,7 +44,7 @@ Interactively, a dirty tree, a mismatched branch or several shippable goals stop
 | Checkpoint | skipped | yes |
 | Reviewers (final story) | adversarial, verification-gap if behavior changed | adversarial, edge-case, verification-gap |
 
-The security lens joins either route on `security: true` or a diff that crosses a trust boundary. A small build that hits a gap, an irreversible step or growing scope switches to full and returns to step 2. The `kiss` spec cap is 1,000 tokens; over it, `check` warns `story/size` and the skill proposes a split ([KISS Style](KISS-Style.md)).
+The security lens joins either route on `security: true` or a diff that crosses a trust boundary. A small build that hits a gap, an irreversible step or growing scope switches to full and returns to step 2. The `kiss` spec cap is 1,000 tokens; over it, `check` warns `story/size` and the skill proposes a split ([KISS Style](KISS-Style)).
 
 A **feature story** is the only story of its epic and covers all of the epic's capabilities (`kiwa-plan` writes one for a feature-sized spec). It takes the small route whatever its footprint, and its spec cap is twice the plain one (`check` applies the doubled cap to it).
 
@@ -54,9 +54,9 @@ A **feature story** is the only story of its epic and covers all of the epic's c
 - The story says `checkpoint: spec`.
 - The work is ad-hoc and full route.
 
-All questions come at once, numbered, with options; each answer goes into the frozen block as a decision. You then pick: approve and continue, approve and stop, or review first. With no trigger, only the plan stub was approved during planning: the spec goes to `status: ready` unasked, and every frozen line the orchestrator wrote beyond the stub, the SPEC, an AD or a human answer ends with `[ASSUMPTION]`. Reviewers may challenge those lines; a real finding against one is corrected by the orchestrator (`amend`), not escalated ([Review and Triage](Review-and-Triage.md)).
+All questions come at once, numbered, with options; each answer goes into the frozen block as a decision. You then pick: approve and continue, approve and stop, or review first. With no trigger, only the plan stub was approved during planning: the spec goes to `status: ready` unasked, and every frozen line the orchestrator wrote beyond the stub, the SPEC, an AD or a human answer ends with `[ASSUMPTION]`. Reviewers may challenge those lines; a real finding against one is corrected by the orchestrator (`amend`), not escalated ([Review and Triage](Review-and-Triage)).
 
-**Freeze.** `freeze --story <id> --via checkpoint|plan` (`--file <spec>` for ad-hoc) hashes the frozen block and the contract fields (`caps`, `rules`, `seams`, `checkpoint`, `security`, `frozen_tests`, `approved_via`) and records whether a human saw the block; run it again after any renegotiation ([Frozen Intent and Guards](Frozen-Intent-and-Guards.md)).
+**Freeze.** `freeze --story <id> --via checkpoint|plan` (`--file <spec>` for ad-hoc) hashes the frozen block and the contract fields (`caps`, `rules`, `seams`, `checkpoint`, `security`, `frozen_tests`, `approved_via`) and records whether a human saw the block; run it again after any renegotiation ([Frozen Intent and Guards](Frozen-Intent-and-Guards)).
 
 **Tests first (only when `security: true` or a step is irreversible, on either route).** A `test` worker writes failing tests for every Acceptance line and Matrix row. The orchestrator checks that each asserts behavior and fails for the right reason, then runs `freeze --story <id> --tests <f1,f2>`. Skipped if behavior can't be tested deterministically (reason in Implementation Notes). In every other story there are no frozen tests: the implementer writes the tests with the code, one per Acceptance line and Matrix row. Either way each test names its criterion as `<story id> AC-n` (in its name or a comment), and `check --story` warns `story/ac-untested` for a criterion no changed test names.
 
@@ -90,7 +90,7 @@ When it is due, the story gets `review: feature` and the review covers the windo
 
 On a feature review the lenses are adversarial, verification-gap if behavior changed, edge-case only if some story in the window ran the full route, and security if any story in the window has `security: true` or the diff crosses a trust boundary. Each reviewer also gets the paths of the recorded decisions (the SPEC's Assumptions and Decision Log, the epic's and stories' decisions) and is told they are settled.
 
-Context-free `review` workers launch together. The orchestrator triages every finding itself, one Review Triage Log row each ([Review and Triage](Review-and-Triage.md)).
+Context-free `review` workers launch together. The orchestrator triages every finding itself, one Review Triage Log row each ([Review and Triage](Review-and-Triage)).
 
 | Route | Action | Loop? |
 |---|---|---|
@@ -118,7 +118,7 @@ metrics:   # illustrative; null = the harness did not report it, never estimated
   orchestrator_tokens: null   # plus started / finished (ISO times)
 ```
 
-`kiwa metrics` aggregates them ([CLI Plan Tooling](CLI-Plan-Tooling.md)).
+`kiwa metrics` aggregates them ([CLI Plan Tooling](CLI-Plan-Tooling)).
 
 ## Status and resuming
 
@@ -140,7 +140,7 @@ A `bad_spec` loopback re-enters step 3; an `intent_gap` loopback re-enters step 
 | `blocked` | waiting on a human | shows `blocked_reason`, asks |
 | `done` | finished | context for new work |
 
-Status lives only in the story frontmatter ([Artifacts and Layout](Artifacts-and-Layout.md)).
+Status lives only in the story frontmatter ([Artifacts and Layout](Artifacts-and-Layout)).
 
 ## Modes and flags
 
@@ -156,7 +156,7 @@ Status lives only in the story frontmatter ([Artifacts and Layout](Artifacts-and
 ## `--auto`
 
 - Never waits for a human; the interactive sanity gates don't run.
-- Always claims a planned story first, under the owner it was given if any ([`kiwa-loop`](kiwa-loop.md) claims first and passes its own name; claiming again as the same owner is a no-op). With no story given, it takes the next one whose `depends_on` are all `done`.
+- Always claims a planned story first, under the owner it was given if any ([`kiwa-loop`](kiwa-loop) claims first and passes its own name; claiming again as the same owner is a no-op). With no story given, it takes the next one whose `depends_on` are all `done`.
 - Anything that would wait for you instead writes the question into the story, sets `status: blocked` with `blocked_reason`, releases the claim, reports and stops. Examples: an intent gap, an ambiguous matrix row, a contract-change request, `review_loops` past 3. `kiwa next` lists blocked stories.
 
 ## Human-owned
@@ -168,14 +168,14 @@ Status lives only in the story frontmatter ([Artifacts and Layout](Artifacts-and
 
 ## Variants
 
-- **Lane stories** also read `CONTRACTS.md` and never edit contracts, fakes or fixtures ([Parallel Teams](Parallel-Teams.md)).
+- **Lane stories** also read `CONTRACTS.md` and never edit contracts, fakes or fixtures ([Parallel Teams](Parallel-Teams)).
 - **No subagents:** the orchestrator implements itself and writes review prompts to `plan/adhoc/review-prompts/` for you to run elsewhere.
 
 ## See also
 
-- [kiwa-plan](kiwa-plan.md): writes the story stubs build grows.
-- [kiwa-loop](kiwa-loop.md): runs `--auto` builds back to back and re-checks each story.
-- [Frozen Intent and Guards](Frozen-Intent-and-Guards.md): freeze hashes, frozen tests, guard hook.
-- [Review and Triage](Review-and-Triage.md): lenses, verdicts, routes.
-- [Orchestrator and Cost Tiers](Orchestrator-and-Cost-Tiers.md): roles, tiers, escalation.
-- [CLI Plan Tooling](CLI-Plan-Tooling.md): `check`, `next`, `freeze`, `claim`, `metrics`.
+- [kiwa-plan](kiwa-plan): writes the story stubs build grows.
+- [kiwa-loop](kiwa-loop): runs `--auto` builds back to back and re-checks each story.
+- [Frozen Intent and Guards](Frozen-Intent-and-Guards): freeze hashes, frozen tests, guard hook.
+- [Review and Triage](Review-and-Triage): lenses, verdicts, routes.
+- [Orchestrator and Cost Tiers](Orchestrator-and-Cost-Tiers): roles, tiers, escalation.
+- [CLI Plan Tooling](CLI-Plan-Tooling): `check`, `next`, `freeze`, `claim`, `metrics`.

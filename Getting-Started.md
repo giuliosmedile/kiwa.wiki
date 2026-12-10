@@ -3,7 +3,7 @@
 ## Prerequisites
 
 - **Node >= 20.19** (`node --version`).
-- **An AI coding agent.** Full support: Claude Code, Codex, OpenCode, Antigravity CLI (AGY). The other 44 targets run the skills on one model without blind review. See [Supported Tools](Supported-Tools.md).
+- **An AI coding agent.** Full support: Claude Code, Codex, OpenCode, Antigravity CLI (AGY). The other 44 targets run the skills on one model without blind review. See [Supported Tools](Supported-Tools).
 - **git** (recommended). Claims, the lane-trespass check, local commits and the pre-commit hook need it.
 - **Network** on the first run: `npx` fetches the installer's five dependencies from the npm registry.
 
@@ -49,13 +49,13 @@ In this order:
    | Style: `kiss` or `standard` | `kiss` | `--style` |
 
    The two folders must differ.
-4. **Model tiers** per tool that can give a subagent its own model: it shows the suggested mid and low models and lets you pick or type one. Cheaper workers, expensive judge: [Orchestrator and Cost Tiers](Orchestrator-and-Cost-Tiers.md).
+4. **Model tiers** per tool that can give a subagent its own model: it shows the suggested mid and low models and lets you pick or type one. Cheaper workers, expensive judge: [Orchestrator and Cost Tiers](Orchestrator-and-Cost-Tiers).
 5. **Reviewers on the session model?** Default no (mid tier). Yes catches more bugs and costs more.
-6. **Hooks**: the frozen-intent guard (Claude Code, Codex; default yes) and a git pre-commit check (default no). See [Frozen Intent and Guards](Frozen-Intent-and-Guards.md).
+6. **Hooks**: the frozen-intent guard (Claude Code, Codex; default yes) and a git pre-commit check (default no). See [Frozen Intent and Guards](Frozen-Intent-and-Guards).
 
 ## What lands on disk
 
-Claude Code only; other tools differ in folder names ([Supported Tools](Supported-Tools.md)):
+Claude Code only; other tools differ in folder names ([Supported Tools](Supported-Tools)):
 
 ```
 your-project/
@@ -74,7 +74,7 @@ your-project/
   plan/                    empty: KIWA writes specs and stories here
 ```
 
-Commit it all except what `_kiwa/.gitignore` excludes. Codex, OpenCode and AGY share `.agents/skills/`. Codex only runs the hook after you trust it once with `/hooks`. Layers and keys: [Configuration](Configuration.md).
+Commit it all except what `_kiwa/.gitignore` excludes. Codex, OpenCode and AGY share `.agents/skills/`. Codex only runs the hook after you trust it once with `/hooks`. Layers and keys: [Configuration](Configuration).
 
 ## Non-interactive
 
@@ -145,18 +145,18 @@ Use kiwa-plan to create the epics.
 Use kiwa-build: next story.
 ```
 
-Two or more people on one epic need this path: lanes come from the module table. See [Parallel Teams](Parallel-Teams.md).
+Two or more people on one epic need this path: lanes come from the module table. See [Parallel Teams](Parallel-Teams).
 
 **Lost?** `Use kiwa-help: what next?` reads your plan and recommends the next step.
 
 ## Update and remove
 
-Re-run `install`: `update` re-asks with your answers as defaults, `quick-update` keeps them. `uninstall` keeps `_kiwa/custom/` and your plans. Details: [CLI Installer](CLI-Installer.md).
+Re-run `install`: `update` re-asks with your answers as defaults, `quick-update` keeps them. `uninstall` keeps `_kiwa/custom/` and your plans. Details: [CLI Installer](CLI-Installer).
 
 ## See also
 
-- [Walkthrough Example](Walkthrough-Example.md): the feature path end to end, with the files each skill writes.
-- [The KIWA Process](The-KIWA-Process.md): how the nine skills hand work to each other.
-- [CLI Installer](CLI-Installer.md): every installer command and flag.
-- [Supported Tools](Supported-Tools.md): per-tool folders, role agents and hooks.
-- [Configuration](Configuration.md): tiers, overrides and `update` vs `quick-update`.
+- [Walkthrough Example](Walkthrough-Example): the feature path end to end, with the files each skill writes.
+- [The KIWA Process](The-KIWA-Process): how the nine skills hand work to each other.
+- [CLI Installer](CLI-Installer): every installer command and flag.
+- [Supported Tools](Supported-Tools): per-tool folders, role agents and hooks.
+- [Configuration](Configuration): tiers, overrides and `update` vs `quick-update`.

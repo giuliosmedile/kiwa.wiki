@@ -2,10 +2,10 @@
 
 ## When to use it
 
-- You have a final `plan/SPEC.md` (from [kiwa-intent](kiwa-intent.md)). No SPEC: it sends you back to `kiwa-intent`.
+- You have a final `plan/SPEC.md` (from [kiwa-intent](kiwa-intent)). No SPEC: it sends you back to `kiwa-intent`.
 - You want the next epic's stories, "where are we", or a readiness check.
-- Two or more people or agents will work on one epic at once: it also draws lanes (see [Parallel Teams](Parallel-Teams.md)).
-- Skip it for a small fix: use [kiwa-build](kiwa-build.md) alone.
+- Two or more people or agents will work on one epic at once: it also draws lanes (see [Parallel Teams](Parallel-Teams)).
+- Skip it for a small fix: use [kiwa-build](kiwa-build) alone.
 
 The agent writes the plan itself (judgment); scripts do the mechanical checks.
 
@@ -40,7 +40,7 @@ plan/
     CONTRACTS.md                only when the epic runs 2+ lanes
 ```
 
-Ids and layout in full: [Artifacts and Layout](Artifacts-and-Layout.md).
+Ids and layout in full: [Artifacts and Layout](Artifacts-and-Layout).
 
 ### Epics
 
@@ -76,7 +76,7 @@ epics:
 ### Stories
 
 - `stories.yaml` keeps order and structure only. It has no status and no requirement text.
-- Each story file is a stub: frontmatter, one sentence, Given/When/Then acceptance. [kiwa-build](kiwa-build.md) grows the same file into the build spec.
+- Each story file is a stub: frontmatter, one sentence, Given/When/Then acceptance. [kiwa-build](kiwa-build) grows the same file into the build spec.
 - **Stories point, they do not copy.** `caps` holds CAP-/QR-/UJ- ids and `rules` holds AD ids; the text stays in SPEC and ARCHITECTURE.
 - A feature-sized epic is **one story**, the *feature story*: it claims every CAP of the epic and its build-spec cap is twice the plain one. Split only along a real seam (an irreversible step that wants its own checkpoint, or a CAP that needs a different security treatment).
 - Rules: fewest stories that deliver the epic; thin vertical slices; one user-facing goal each, small enough for the build-spec cap (kiss: 1,000 tokens); no forward dependencies in a lane; every claimed CAP covered. You review the list in one pass.
@@ -123,7 +123,7 @@ A user types a keyword and gets matching documents (CAP-2).
 - Given no match, when the user searches, then an empty-state message is shown.
 ```
 
-Frontmatter written by `kiwa-plan`: `id`, `title`, `epic`, `lane`, `caps`, `rules`, `seams`, `checkpoint`, `status`, `blocked_reason`. `kiwa-build` adds its own keys later (route, hashes, metrics); see [kiwa-build](kiwa-build.md).
+Frontmatter written by `kiwa-plan`: `id`, `title`, `epic`, `lane`, `caps`, `rules`, `seams`, `checkpoint`, `status`, `blocked_reason`. `kiwa-build` adds its own keys later (route, hashes, metrics); see [kiwa-build](kiwa-build).
 
 ### Status values
 
@@ -134,7 +134,7 @@ Frontmatter written by `kiwa-plan`: `id`, `title`, `epic`, `lane`, `caps`, `rule
 
 - `blocked` needs `blocked_reason`. `retired` stories stay listed but do not count.
 - After drafting stories, `kiwa-plan` sets the epic `active` in `epics.yaml` and `EPIC.md`.
-- Who builds a story right now is a claim, not a status ([CLI Plan Tooling](CLI-Plan-Tooling.md)).
+- Who builds a story right now is a claim, not a status ([CLI Plan Tooling](CLI-Plan-Tooling)).
 
 ## The headcount question
 
@@ -147,7 +147,7 @@ Before drawing stories, `kiwa-plan` asks, in one message (not for a feature-size
 The answers go under `## Team` in `EPIC.md`.
 
 - **One lane:** nothing else changes.
-- **2+ lanes:** it needs the module table in ARCHITECTURE.md (else it recommends [kiwa-architecture](kiwa-architecture.md) first). It writes `lanes` into `stories.yaml` and a `CONTRACTS.md`. Story `<E>-0` implements the contracts and comes before any lane story. Details: [Parallel Teams](Parallel-Teams.md).
+- **2+ lanes:** it needs the module table in ARCHITECTURE.md (else it recommends [kiwa-architecture](kiwa-architecture) first). It writes `lanes` into `stories.yaml` and a `CONTRACTS.md`. Story `<E>-0` implements the contracts and comes before any lane story. Details: [Parallel Teams](Parallel-Teams).
 
 ## Readiness check
 
@@ -193,7 +193,7 @@ Each point is a row of the epic's `EPIC.md` → `## Decisions due`, in every epi
 | Decide by | the story that cannot start before it; `exit` (the epic cannot close before it); or the epic id while its stories do not exist yet, narrowed to a story when they are planned |
 | Outcome | `open` · `decided: <where recorded>` · `proved: <test or demo>` · `accepted: <who, date>`. `decided` and `accepted` are your words; `kiwa-build` writes `proved` when the test that names the point passes (`kiwa-change retro` for an `exit` row) |
 
-The point and its source can be in your language; `R-n`, `open`, `decided`, `proved`, `accepted` and `exit` stay in English because the scripts read them. Rows come from the SPEC's Open Questions, ARCHITECTURE's Deferred and the findings of the architecture review, copied when the epic is created or its stories are planned. [kiwa-architecture](kiwa-architecture.md) asks the four cases *delay, duplicate, restart, second attempt* of every asynchronous flow, which is where most rows start.
+The point and its source can be in your language; `R-n`, `open`, `decided`, `proved`, `accepted` and `exit` stay in English because the scripts read them. Rows come from the SPEC's Open Questions, ARCHITECTURE's Deferred and the findings of the architecture review, copied when the epic is created or its stories are planned. [kiwa-architecture](kiwa-architecture) asks the four cases *delay, duplicate, restart, second attempt* of every asynchronous flow, which is where most rows start.
 
 What the scripts do with them, with no new step:
 
@@ -210,14 +210,14 @@ Only a human moves a due date or accepts a risk. The scripts check that the poin
 
 `status` runs `next` and `check`, then reports an epics table, a per-lane table for each active epic, blocked stories, stories `waiting` on an open decision, due seam checkpoints, overdue decisions, pending contract changes, deferred items worth promoting, and `Next:`.
 
-- **Deferred items** live in each epic's `deferred.md` and in `plan/deferred.md` (ad-hoc and cross-epic). [Review and Triage](Review-and-Triage.md) and `kiwa-build` append to them. `status` points out which deserve a story; a promoted item becomes a story in `stories.yaml` with the next free id.
+- **Deferred items** live in each epic's `deferred.md` and in `plan/deferred.md` (ad-hoc and cross-epic). [Review and Triage](Review-and-Triage) and `kiwa-build` append to them. `status` points out which deserve a story; a promoted item becomes a story in `stories.yaml` with the next free id.
 - **All stories `done`:** `kiwa-plan` recommends `kiwa-change retro` and sets the epic `done` in `epics.yaml` and `EPIC.md` once its exit evidence is written and every `Decisions due` row is `proved` or `accepted`; otherwise it stays `active` and `status` names what is missing. `check` warns when a done epic with no rows has no `## Exit evidence`, and errors when it has rows.
-- **Blocked stories, failed checkpoints, or deferred items that point at a plan problem:** it recommends `kiwa-change course` ([kiwa-change](kiwa-change.md)).
+- **Blocked stories, failed checkpoints, or deferred items that point at a plan problem:** it recommends `kiwa-change course` ([kiwa-change](kiwa-change)).
 
 ## See also
 
-- [Artifacts and Layout](Artifacts-and-Layout.md): the `plan/` tree, ids and statuses in full
-- [Parallel Teams](Parallel-Teams.md): lanes, `<E>-0`, `CONTRACTS.md`, seams
-- [CLI Plan Tooling](CLI-Plan-Tooling.md): `check`, `next`, `claim` in detail
-- [kiwa-build](kiwa-build.md): what happens to a story file next
-- [kiwa-change](kiwa-change.md): `course` and `retro`
+- [Artifacts and Layout](Artifacts-and-Layout): the `plan/` tree, ids and statuses in full
+- [Parallel Teams](Parallel-Teams): lanes, `<E>-0`, `CONTRACTS.md`, seams
+- [CLI Plan Tooling](CLI-Plan-Tooling): `check`, `next`, `claim` in detail
+- [kiwa-build](kiwa-build): what happens to a story file next
+- [kiwa-change](kiwa-change): `course` and `retro`

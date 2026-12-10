@@ -1,6 +1,6 @@
 **`kiwa-intent` turns an idea, notes or an existing PRD into one short `SPEC.md`: what to build and why.**
 
-It is the first step of the [KIWA process](The-KIWA-Process.md). It draws the intent out of you and never substitutes its own.
+It is the first step of the [KIWA process](The-KIWA-Process). It draws the intent out of you and never substitutes its own.
 
 ## When to use it
 
@@ -15,7 +15,7 @@ Skip it for a small, well-understood change: run `kiwa-build` alone with a freef
 | Input | Notes |
 |---|---|
 | Your idea, in your words | Rough is fine. |
-| `docs/` | Briefs, PRDs, notes, transcripts, research, mockups. Read-only: KIWA never writes there. Folder is `core.input_folder` in the [config](Configuration.md). |
+| `docs/` | Briefs, PRDs, notes, transcripts, research, mockups. Read-only: KIWA never writes there. Folder is `core.input_folder` in the [config](Configuration). |
 | Material elsewhere | A path or a paste. |
 | Stakes | One question: **hobby / internal tool / product launch?** |
 
@@ -29,7 +29,7 @@ Large documents go to a `scout` worker that returns at most 20 bullets with sect
 | `plan/UX.md` | Only when UI is a major part. Tokens, surfaces, flows, states, accessibility floor. |
 | Companion files | Launch stakes with heavy concerns (compliance, integrations, monetization). Listed in `companions:`. |
 
-Where these live: [Artifacts and Layout](Artifacts-and-Layout.md).
+Where these live: [Artifacts and Layout](Artifacts-and-Layout).
 
 ## How a run goes (create mode)
 
@@ -63,7 +63,7 @@ Every inference you have not confirmed is tagged `[ASSUMPTION: ...]` inline, ind
 - **Challenge round.** For half-formed ideas, or on request. 5-7 hard questions, one or two at a time, each from a named angle: skeptical customer, operator, engineer, finance, competitor. It pushes back once on thin answers, then gives a 3-line verdict: proceed, reshape or drop.
 - **Research.** When market, domain or prior art would change a decision, a `research` worker returns at most 10 bullets with sources. Sources a decision rests on are spot-checked and cited in the Decision Log.
 
-Worker tiers: [Orchestrator and Cost Tiers](Orchestrator-and-Cost-Tiers.md).
+Worker tiers: [Orchestrator and Cost Tiers](Orchestrator-and-Cost-Tiers).
 
 ## Length scales with stakes
 
@@ -73,7 +73,7 @@ Worker tiers: [Orchestrator and Cost Tiers](Orchestrator-and-Cost-Tiers.md).
 | internal | `UX.md` if UI-heavy | 2 pages | 4 pages |
 | launch | `UX.md` if UI matters, companion files | 5 pages (+ companions) | as needed |
 
-`UX.md` is capped at 2 pages under `kiss`. One page is about 500 words. `check` warns `spec/size` above 1.2 times the cap; the Decision Log is not counted. More: [KISS Style](KISS-Style.md).
+`UX.md` is capped at 2 pages under `kiss`. One page is about 500 words. `check` warns `spec/size` above 1.2 times the cap; the Decision Log is not counted. More: [KISS Style](KISS-Style).
 
 ## Decision Log
 
@@ -92,9 +92,9 @@ If `plan/SPEC.md` exists, the run is an update, including a new initiative in an
 1. It reads the SPEC, `UX.md` and the Decision Log first.
 2. It logs the change, surfaces conflicts with earlier decisions, then edits.
 3. **CAP ids are stable.** Never renumbered or reused. New capabilities take the next free number.
-4. If `plan/epics.yaml` exists, it lists the epics whose `caps` include a changed capability, plus the story files that cite it in `active` or `done` epics. Then it suggests `kiwa-change course` ([kiwa-change](kiwa-change.md)).
+4. If `plan/epics.yaml` exists, it lists the epics whose `caps` include a changed capability, plus the story files that cite it in `active` or `done` epics. Then it suggests `kiwa-change course` ([kiwa-change](kiwa-change)).
 
-When the SPEC grows, `check` warns (see [CLI Plan Tooling](CLI-Plan-Tooling.md)):
+When the SPEC grows, `check` warns (see [CLI Plan Tooling](CLI-Plan-Tooling)):
 
 | Warning | Fix |
 |---|---|
@@ -105,7 +105,7 @@ When the SPEC grows, `check` warns (see [CLI Plan Tooling](CLI-Plan-Tooling.md))
 
 ## How it feeds `kiwa-plan`
 
-- Next step is [`kiwa-architecture`](kiwa-architecture.md) when separately built parts could diverge, otherwise [`kiwa-plan`](kiwa-plan.md).
+- Next step is [`kiwa-architecture`](kiwa-architecture) when separately built parts could diverge, otherwise [`kiwa-plan`](kiwa-plan).
 - `kiwa-plan` loads `SPEC.md` and its companions and cites `CAP-`, `QR-` and `UJ-` ids instead of copying requirements.
 - Each `CAP-n` and `QR-n` must land in an epic's `caps`, or under `uncovered:` with a reason. Otherwise `check` fails with `caps/uncovered`.
 - `check` finds ids only in bullets shaped `- **CAP-n ...` or `- **QR-n ...`. Keep that shape.
@@ -120,7 +120,7 @@ invoices to CSV for our accountant. Use docs/accountant-email.md.
 Internal tool, fast path.
 ```
 
-Answer its numbered questions as `1a 2b` ([KISS Style](KISS-Style.md)).
+Answer its numbered questions as `1a 2b` ([KISS Style](KISS-Style)).
 
 ## Illustrative `SPEC.md` skeleton
 
@@ -169,8 +169,8 @@ Finance rebuilds the monthly CSV by hand (about 2 h). Errors reach the accountan
 
 ## See also
 
-- [The KIWA Process](The-KIWA-Process.md): where intent sits in the full flow.
-- [kiwa-plan](kiwa-plan.md): the next skill; turns the SPEC into epics and stories.
-- [kiwa-architecture](kiwa-architecture.md): optional step between SPEC and plan.
-- [Artifacts and Layout](Artifacts-and-Layout.md): `docs/` vs `plan/`, ids, statuses.
-- [KISS Style](KISS-Style.md): the caps and message shape this skill follows.
+- [The KIWA Process](The-KIWA-Process): where intent sits in the full flow.
+- [kiwa-plan](kiwa-plan): the next skill; turns the SPEC into epics and stories.
+- [kiwa-architecture](kiwa-architecture): optional step between SPEC and plan.
+- [Artifacts and Layout](Artifacts-and-Layout): `docs/` vs `plan/`, ids, statuses.
+- [KISS Style](KISS-Style): the caps and message shape this skill follows.

@@ -42,9 +42,9 @@ Otherwise it goes under Deferred, or is left to the code.
 
 - Each AD has a **Binds** (which CAPs or areas), a **Prevents** (the divergence), and a **Rule** (enforceable, ideally by a test). Ids are stable: never renumbered, never reused.
 - Sweep every dimension: data, boundaries/APIs, state, errors, auth, config, deployment, observability, testing. Each is decided, deferred with a reason, or an open question. A silent dimension is the classic failure.
-- Every asynchronous or multi-step flow is followed through four cases: *delay, duplicate, restart, second attempt*. Each ends in a stated state (an AD) or a Deferred item that names the epic that settles it; [kiwa-plan](kiwa-plan.md#decisions-due) turns such an item into a `Decisions due` row. The doc rubric asks the same question of the review.
+- Every asynchronous or multi-step flow is followed through four cases: *delay, duplicate, restart, second attempt*. Each ends in a stated state (an AD) or a Deferred item that names the epic that settles it; [kiwa-plan](kiwa-plan#decisions-due) turns such an item into a `Decisions due` row. The doc rubric asks the same question of the review.
 - KISS bias: monolith, one datastore, framework conventions, a well-known starter. An AD that adds a moving part (queue, cache, service split, second datastore) must name the measured need in the Decision Log.
-- In `kiss` style the cap is **≤ 7 ADs, 2 pages** ([KISS Style](KISS-Style.md)). More usually means the scope is too big. `check` does not count ADs; author and reviewer hold the cap.
+- In `kiss` style the cap is **≤ 7 ADs, 2 pages** ([KISS Style](KISS-Style)). More usually means the scope is too big. `check` does not count ADs; author and reviewer hold the cap.
 
 ## How it runs
 
@@ -67,14 +67,14 @@ The rubric checks:
 - pinned tech is current; brownfield ratifies the code;
 - every SPEC capability is in the Capability Map.
 
-The worker returns a verdict (`ready` / `ready with fixes` / `not ready`) and findings by severity. For platform-scale or high-risk systems, add the adversarial lens as a parallel worker, or run the rubric at `top` tier. The orchestrator verifies every finding itself ([Review and Triage](Review-and-Triage.md)), applies clear fixes, and brings the user only what needs a decision.
+The worker returns a verdict (`ready` / `ready with fixes` / `not ready`) and findings by severity. For platform-scale or high-risk systems, add the adversarial lens as a parallel worker, or run the rubric at `top` tier. The orchestrator verifies every finding itself ([Review and Triage](Review-and-Triage)), applies clear fixes, and brings the user only what needs a decision.
 
 **Close:** blocker questions go to the user in one message. Then `status: final`, log `finalized` plus the `workers:` line. Next step: `kiwa-plan`.
 
 ## Modes
 
 - **Create** (default): as above.
-- **Update:** log the change, amend the affected AD's Rule in place or add the next `AD-n`; never renumber. Then list the stories (in `active` and `done` epics) whose `rules:` cite a changed AD and suggest `kiwa-change course` ([kiwa-change](kiwa-change.md)).
+- **Update:** log the change, amend the affected AD's Rule in place or add the next `AD-n`; never renumber. Then list the stories (in `active` and `done` epics) whose `rules:` cite a changed AD and suggest `kiwa-change course` ([kiwa-change](kiwa-change)).
 - **Validate:** critique only. Runs the rubric (plus adversarial), reports blockers first, offers to roll findings into an Update. Edits nothing.
 - **Epic scope:** the project doc is binding and read-only. Only the project's Deferred items and the epic's internal seams are decided, in `EPIC.md` → `## Epic decisions`, continuing the AD numbering. A decision that weakens a project AD is a conflict for the user, not a local override.
 
@@ -82,7 +82,7 @@ The worker returns a verdict (`ready` / `ready with fixes` / `not ready`) and fi
 
 ## How lanes derive from the module table
 
-`kiwa-plan` draws lanes by **module ownership**, never story by story ([Parallel Teams](Parallel-Teams.md)).
+`kiwa-plan` draws lanes by **module ownership**, never story by story ([Parallel Teams](Parallel-Teams)).
 
 - Lanes = min(people, independent module groups).
 - Lanes share no code except the contracts package. Only the composition root knows every lane, and it has a named owner.
@@ -145,8 +145,8 @@ spec: SPEC.md
 
 ## See also
 
-- [kiwa-intent](kiwa-intent.md): produces the SPEC this skill reads.
-- [kiwa-plan](kiwa-plan.md): turns SPEC and ARCHITECTURE into epics, stories and lanes.
-- [Parallel Teams](Parallel-Teams.md): how lanes and contracts use the module table.
-- [Review and Triage](Review-and-Triage.md): how the independent review is verified.
-- [KISS Style](KISS-Style.md): the AD and page caps.
+- [kiwa-intent](kiwa-intent): produces the SPEC this skill reads.
+- [kiwa-plan](kiwa-plan): turns SPEC and ARCHITECTURE into epics, stories and lanes.
+- [Parallel Teams](Parallel-Teams): how lanes and contracts use the module table.
+- [Review and Triage](Review-and-Triage): how the independent review is verified.
+- [KISS Style](KISS-Style): the AD and page caps.

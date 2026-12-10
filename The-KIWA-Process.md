@@ -4,7 +4,7 @@ Each skill can run in a fresh agent session: everything it needs is in the files
 
 ## The idea in one paragraph
 
-Separate **what** (the spec), **how** (the architecture) and **doing** (the build). Keep intent in human hands, let cheap workers generate, let the expensive model judge. Review adversarially before anything ships. Everything else that older methods do (persona routing, repeated requirement extraction, finalize ceremonies, "[C] to continue" menus) is *noise*, and KIWA removes it. See [KIWA vs BMAD](KIWA-vs-BMAD.md) for what was cut.
+Separate **what** (the spec), **how** (the architecture) and **doing** (the build). Keep intent in human hands, let cheap workers generate, let the expensive model judge. Review adversarially before anything ships. Everything else that older methods do (persona routing, repeated requirement extraction, finalize ceremonies, "[C] to continue" menus) is *noise*, and KIWA removes it. See [KIWA vs BMAD](KIWA-vs-BMAD) for what was cut.
 
 ## The pipeline
 
@@ -27,12 +27,12 @@ Separate **what** (the spec), **how** (the architecture) and **doing** (the buil
 
 | Stage | Skill | You provide | KIWA writes | You approve |
 |---|---|---|---|---|
-| 1. Intent | [kiwa-intent](kiwa-intent.md) | the idea, source files in `docs/`, how high the stakes are | `plan/SPEC.md` (capabilities `CAP-n`, quality requirements `QR-n`, non-goals), optional `UX.md` | answers to one consolidated round of questions; every `[ASSUMPTION]` |
-| 2. Design | [kiwa-architecture](kiwa-architecture.md) | the SPEC (and any existing code) | `plan/ARCHITECTURE.md`: module table and the few decisions (`AD-n`) that could make separately built parts disagree | the decisions |
-| 3. Plan | [kiwa-plan](kiwa-plan.md) | headcount: how many people or agents work on the epic at once | `epics.yaml`, then per epic: `EPIC.md`, `stories.yaml`, one file per story | the epic list, then the story list, each in one pass |
-| 4. Build | [kiwa-build](kiwa-build.md) | a story id, "next story", or a free-form request | code, tests, and the story file grown into a full spec | the spec only when [a checkpoint applies](#where-you-stay-in-the-loop) |
-| 5. Review | [kiwa-review](kiwa-review.md) | (runs inside every build; also usable alone) | a Review Triage Log in the story file | nothing, unless a finding goes back to you |
-| 6. Change | [kiwa-change](kiwa-change.md) | a trigger: something changed, or an epic finished | `plan/changes/<date>-<slug>.md` (course) or `retro.md` | the proposal; the retro's actions |
+| 1. Intent | [kiwa-intent](kiwa-intent) | the idea, source files in `docs/`, how high the stakes are | `plan/SPEC.md` (capabilities `CAP-n`, quality requirements `QR-n`, non-goals), optional `UX.md` | answers to one consolidated round of questions; every `[ASSUMPTION]` |
+| 2. Design | [kiwa-architecture](kiwa-architecture) | the SPEC (and any existing code) | `plan/ARCHITECTURE.md`: module table and the few decisions (`AD-n`) that could make separately built parts disagree | the decisions |
+| 3. Plan | [kiwa-plan](kiwa-plan) | headcount: how many people or agents work on the epic at once | `epics.yaml`, then per epic: `EPIC.md`, `stories.yaml`, one file per story | the epic list, then the story list, each in one pass |
+| 4. Build | [kiwa-build](kiwa-build) | a story id, "next story", or a free-form request | code, tests, and the story file grown into a full spec | the spec only when [a checkpoint applies](#where-you-stay-in-the-loop) |
+| 5. Review | [kiwa-review](kiwa-review) | (runs inside every build; also usable alone) | a Review Triage Log in the story file | nothing, unless a finding goes back to you |
+| 6. Change | [kiwa-change](kiwa-change) | a trigger: something changed, or an epic finished | `plan/changes/<date>-<slug>.md` (course) or `retro.md` | the proposal; the retro's actions |
 
 ## Choose your path
 
@@ -41,8 +41,8 @@ Separate **what** (the spec), **how** (the architecture) and **doing** (the buil
 | Small change, bug fix | `kiwa-build` alone |
 | A feature | `kiwa-intent` → `kiwa-plan` → `kiwa-build` per story |
 | A product, or parts built separately | `kiwa-intent` → `kiwa-architecture` → `kiwa-plan` → `kiwa-build` per story |
-| 2+ people or agents in parallel on an epic | the product path; `kiwa-plan` adds lanes and contracts ([Parallel Teams](Parallel-Teams.md)) |
-| Several planned stories, unattended | `kiwa-loop` ([page](kiwa-loop.md)) |
+| 2+ people or agents in parallel on an epic | the product path; `kiwa-plan` adds lanes and contracts ([Parallel Teams](Parallel-Teams)) |
+| Several planned stories, unattended | `kiwa-loop` ([page](kiwa-loop)) |
 | A requirement or contract changed mid-way | `kiwa-change course` |
 | An epic finished | `kiwa-change retro`, then `kiwa-plan` on the next epic |
 | Not sure | `kiwa-help` |
@@ -57,14 +57,14 @@ Separate **what** (the spec), **how** (the architecture) and **doing** (the buil
 4. **Tests first** (only when the story is `security: true` or a step is irreversible): a separate `test` worker writes failing acceptance tests; the orchestrator judges them and freezes them too. Otherwise the implementer writes the tests with the code.
 5. **Implement**: a fresh-context `implement` worker, with the spec as its only brief.
 6. **Check the diff**, not the worker's report, then run `kiwa check --story <id>` (planned stories only: ad-hoc specs are not in a `stories.yaml`, so only `freeze --file` and the guard hook cover them).
-7. **Review**, once per feature, at the final story of the epic (earlier if the unreviewed diff passes `review.max_diff_lines`): blind reviewers in parallel (adversarial and verification-gap; edge-case when some story ran the full route; the security lens at trust boundaries). The orchestrator verifies each finding and routes it: `intent_gap`, `bad_spec`, `amend`, `patch` or `defer`. See [Review and Triage](Review-and-Triage.md).
+7. **Review**, once per feature, at the final story of the epic (earlier if the unreviewed diff passes `review.max_diff_lines`): blind reviewers in parallel (adversarial and verification-gap; edge-case when some story ran the full route; the security lens at trust boundaries). The orchestrator verifies each finding and routes it: `intent_gap`, `bad_spec`, `amend`, `patch` or `defer`. See [Review and Triage](Review-and-Triage).
 8. **Finish**: a `## How to review` note, the `metrics:` block, `status: done`, a local commit.
 
-Details, flags and the `--auto` unattended mode: [kiwa-build](kiwa-build.md).
+Details, flags and the `--auto` unattended mode: [kiwa-build](kiwa-build).
 
 **Feature-sized work takes the cheap profile.** A spec of at most three capabilities and no irreversible step (an additive migration such as a new table does not count) becomes one epic and one *feature story*, with no team question. Build it on a mid-tier session (the orchestrator's session is the largest line in the bill), on the small route, with tests written alongside the code and one review of the whole feature; the retro is one table. Frozen tests and a separate `test` worker stay for `security: true` and irreversible steps. A `bad_spec` or `intent_gap` loopback, or a failed implementer, moves the build to the top tier.
 
-**This profile is experimental.** It came out of the cost analysis in [Experiment Results](Experiment-Results.md) On a feature it was not tuned on (feature D, two runs per method) it cost 59% as much as BMAD and took 64% of the time, but its quality is not shown to match: the hidden tests could not separate the methods, and a blind judge preferred BMAD's code in all four readings. For work where a missed bug is expensive, use the full process.
+**This profile is experimental.** It came out of the cost analysis in [Experiment Results](Experiment-Results) On a feature it was not tuned on (feature D, two runs per method) it cost 59% as much as BMAD and took 64% of the time, but its quality is not shown to match: the hidden tests could not separate the methods, and a blind judge preferred BMAD's code in all four readings. For work where a missed bug is expensive, use the full process.
 
 ## Where you stay in the loop
 
@@ -77,7 +77,7 @@ KIWA removes stop-and-approve moments that carry no information, and keeps the o
 - **Plans change**: you approve a course-change proposal before anything is edited.
 - **An epic closes**: it is accepted only on demonstrated exit evidence (an end-to-end test that passed, or a demo you watched).
 
-Never delegated to a cheaper worker: triage verdicts, frozen intent, ids, and any decision put to you. See [Orchestrator and Cost Tiers](Orchestrator-and-Cost-Tiers.md).
+Never delegated to a cheaper worker: triage verdicts, frozen intent, ids, and any decision put to you. See [Orchestrator and Cost Tiers](Orchestrator-and-Cost-Tiers).
 
 ## What tools enforce
 
@@ -88,11 +88,11 @@ Prose asks an agent to behave; scripts and hooks make it:
 - `claim` takes an atomic lock on a story so two agents never build the same one.
 - `metrics` counts loops, escalations and findings per lens and reviewer model.
 
-See [CLI: Plan Tooling](CLI-Plan-Tooling.md) and [Frozen Intent and Guards](Frozen-Intent-and-Guards.md).
+See [CLI: Plan Tooling](CLI-Plan-Tooling) and [Frozen Intent and Guards](Frozen-Intent-and-Guards).
 
 ## See also
 
-- [Getting Started](Getting-Started.md): install KIWA and run your first path.
-- [Walkthrough Example](Walkthrough-Example.md): an illustrative run on a small feature.
-- [Artifacts and Layout](Artifacts-and-Layout.md): where every file lives and who writes it.
-- [KISS Style](KISS-Style.md): the default rules for code, documents and replies.
+- [Getting Started](Getting-Started): install KIWA and run your first path.
+- [Walkthrough Example](Walkthrough-Example): an illustrative run on a small feature.
+- [Artifacts and Layout](Artifacts-and-Layout): where every file lives and who writes it.
+- [KISS Style](KISS-Style): the default rules for code, documents and replies.

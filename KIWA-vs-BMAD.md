@@ -39,9 +39,9 @@ KIWA removes noise: instruction text the agent reads on every run that does not 
 
 1. Intent is elicited from the human; every inference is tagged `[ASSUMPTION]`.
 2. Architecture records invariants only (Binds / Prevents / Rule).
-3. Small single-goal build specs with frozen, human-owned intent and an Open Questions gate. See [Frozen Intent and Guards](Frozen-Intent-and-Guards.md).
+3. Small single-goal build specs with frozen, human-owned intent and an Open Questions gate. See [Frozen Intent and Guards](Frozen-Intent-and-Guards).
 4. Implementation by a fresh subagent with the spec as sole source of truth.
-5. Three blind parallel reviewers (plus a security lens at trust boundaries) and verify-then-route triage with loopback. See [Review and Triage](Review-and-Triage.md).
+5. Three blind parallel reviewers (plus a security lens at trust boundaries) and verify-then-route triage with loopback. See [Review and Triage](Review-and-Triage).
 6. Readiness check before building; deferred-work log; a path for mid-flight change.
 7. Acceptance tests written first by a separate worker, frozen and enforced (0.6.0; since 0.9.0 only for `security: true` or an irreversible step).
 8. An epic is accepted only on recorded exit evidence: an e2e test or a demo you watched (0.6.0).
@@ -97,7 +97,7 @@ Reviewer-tier and loopback risks show in `node _kiwa/bin/kiwa.js metrics --json`
 
 ## Comparison protocol
 
-Question: does KIWA match BMAD's quality for less cost and less of your time? One run is calibration; repeat on two or three features. The first full run of this protocol, on three features, is reported in [Experiment Results](Experiment-Results.md).
+Question: does KIWA match BMAD's quality for less cost and less of your time? One run is calibration; repeat on two or three features. The first full run of this protocol, on three features, is reported in [Experiment Results](Experiment-Results).
 
 1. **Pick the feature.** Real, small, new to both runs: 3-6 stories, one epic, one lane. Write a hidden e2e test or demo script first and show it to neither run.
 2. **Hold constant.**
@@ -115,8 +115,8 @@ Question: does KIWA match BMAD's quality for less cost and less of your time? On
 
 ## See also
 
-- [Experiment Results](Experiment-Results.md): what running this protocol found
-- [The KIWA Process](The-KIWA-Process.md): the flow that replaces BMAD's phases
-- [Review and Triage](Review-and-Triage.md): the review model KIWA kept and tightened
-- [CLI: Plan Tooling](CLI-Plan-Tooling.md): `metrics` and the other commands the protocol reads
-- [Development](Development.md): repo layout, and how to recover the BMAD baseline from history
+- [Experiment Results](Experiment-Results): what running this protocol found
+- [The KIWA Process](The-KIWA-Process): the flow that replaces BMAD's phases
+- [Review and Triage](Review-and-Triage): the review model KIWA kept and tightened
+- [CLI: Plan Tooling](CLI-Plan-Tooling): `metrics` and the other commands the protocol reads
+- [Development](Development): repo layout, and how to recover the BMAD baseline from history

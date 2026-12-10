@@ -1,6 +1,6 @@
 **`kiwa-help` is where to start when you don't know which skill to use: it routes a request to the right `kiwa-*` skill, says what comes next from the plan state, and explains how KIWA works.**
 
-It spawns no workers, writes no files, and loads no orchestration rules. It reads the config, a few frontmatters, and `docs/` timestamps. Every reply uses the [KISS reply shape](KISS-Style.md).
+It spawns no workers, writes no files, and loads no orchestration rules. It reads the config, a few frontmatters, and `docs/` timestamps. Every reply uses the [KISS reply shape](KISS-Style).
 
 ## Three jobs
 
@@ -33,13 +33,13 @@ It matches by intent, not keywords, then checks prerequisites against the projec
 
 - **Run it** when exactly one skill fits, its prerequisites are met, and you asked for the work, not just about it. It says in one line which skill it starts and why, then invokes it with your request unchanged. It does not ask permission first.
 - **Recommend** when two skills fit, a prerequisite is missing, the request is ambiguous, or you only asked which skill to use. You get one recommendation with its reason and at most one alternative, as lettered choices.
-- **Never runs `kiwa-review` uninvited.** [`kiwa-review`](kiwa-review.md) runs only when you say "review".
-- **Never runs `kiwa-loop` uninvited.** [`kiwa-loop`](kiwa-loop.md) spends and commits across many stories, so it runs only when you ask for several stories, the epic, or an unattended run.
+- **Never runs `kiwa-review` uninvited.** [`kiwa-review`](kiwa-review) runs only when you say "review".
+- **Never runs `kiwa-loop` uninvited.** [`kiwa-loop`](kiwa-loop) spends and commits across many stories, so it runs only when you ask for several stories, the epic, or an unattended run.
 - **Nothing in KIWA fits** (a git question, a one-line typo)? It says so in one line and helps normally.
 
 ## Orient: what next
 
-It starts with `node _kiwa/bin/kiwa.js next` and `check` ([CLI](CLI-Plan-Tooling.md)), which answer most of it. It then reads only what they don't cover:
+It starts with `node _kiwa/bin/kiwa.js next` and `check` ([CLI](CLI-Plan-Tooling)), which answer most of it. It then reads only what they don't cover:
 
 - `_kiwa/_config/manifest.yaml` (installed? version, tools). If missing, it mentions `npx kiwa-cli install` once. Everything still works without it.
 - `docs/`: the file list and modification times only.
@@ -75,7 +75,7 @@ It answers from `guide.md` first, then reads the relevant `SKILL.md` and assets 
 
 - It leads with the answer in 1 to 3 sentences, then a small table or at most 7 bullets.
 - It uses your project as the example when there is one ("in your plan, `E2-0` is...").
-- For BMAD comparisons it uses the mapping on [KIWA vs BMAD](KIWA-vs-BMAD.md).
+- For BMAD comparisons it uses the mapping on [KIWA vs BMAD](KIWA-vs-BMAD).
 - If the files don't say, it says so. It does not invent behavior.
 - It ends with the one skill or command that lets you try it.
 
@@ -114,8 +114,8 @@ Starting kiwa-build: a bug fix needs no SPEC.
 
 ## See also
 
-- [The KIWA Process](The-KIWA-Process.md): the full path and the skill catalog `kiwa-help` routes over.
-- [kiwa-kit](kiwa-kit.md): config view and the shared rules every skill follows.
-- [CLI Plan Tooling](CLI-Plan-Tooling.md): the `next` and `check` commands it starts with.
-- [FAQ](FAQ.md): common questions and troubleshooting.
-- [Getting Started](Getting-Started.md): install and a first run.
+- [The KIWA Process](The-KIWA-Process): the full path and the skill catalog `kiwa-help` routes over.
+- [kiwa-kit](kiwa-kit): config view and the shared rules every skill follows.
+- [CLI Plan Tooling](CLI-Plan-Tooling): the `next` and `check` commands it starts with.
+- [FAQ](FAQ): common questions and troubleshooting.
+- [Getting Started](Getting-Started): install and a first run.

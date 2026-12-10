@@ -12,7 +12,7 @@ npx kiwa-cli <command> [options]            # the same commands, from the packag
 - The installer copies the CLI and its three runtime dependencies into `_kiwa/bin/`. Node 20.19 or newer is all it needs.
 - Skills write `kiwa <cmd>` and mean `node {project-root}/_kiwa/bin/kiwa.js <cmd>`.
 - The package is on the npm registry: `npx kiwa-cli <cmd>`. From a clone: `node kiwa/tools/installer/kiwa-cli.js <cmd>`.
-- Every command takes `--directory <path>` (project root, default: current directory) and `--plan <path>` (plan folder, default: `core.output_folder` from the [`_kiwa/` config](Configuration.md), else `plan/`).
+- Every command takes `--directory <path>` (project root, default: current directory) and `--plan <path>` (plan folder, default: `core.output_folder` from the [`_kiwa/` config](Configuration), else `plan/`).
 - Exit 0 is success. Exit 1 is a failed check or a thrown error (for example `give --story <id> or --file <path>`). `_kiwa/bin/kiwa.js` exits 2 for an unknown command or flag.
 
 ## `check`
@@ -38,10 +38,10 @@ What it checks (✖ error, ▲ warning):
 | Capabilities | `caps/*` | ✖ a `CAP-`/`QR-` id from SPEC.md is in no epic and not under `uncovered:`. ▲ duplicate, unknown, archived but claimed. |
 | Stories index | `stories/*` | ✖ status in `stories.yaml`, bad or duplicate id, unknown lane, missing file, story file not listed, unknown dependency, dependency cycle. |
 | Story file | `story/*` | ✖ frontmatter id or epic mismatch, status outside the list, `blocked` without `blocked_reason`. ▲ unknown AD in `rules`, `story/size` over the cap, no triage log, bad triage words, `done` without `baseline_commit`. |
-| Frozen | `story/frozen-*`, `story/contract-*` | ✖ `frozen-changed`, `contract-changed`, `frozen-test-changed`, `frozen-test-missing`, `approved-via` (not `checkpoint` or `plan`). ▲ `frozen-unhashed`, `contract-unhashed`, `security-untested` (`security: true` past `ready` with no frozen tests). See [Frozen Intent and Guards](Frozen-Intent-and-Guards.md). |
-| Lanes, seams | `lanes/*`, `seams/*` | ✖ lanes but no `CONTRACTS.md` or `<E>-0`, two lanes own the same module, seam without a real-implementation owner or checkpoint. ▲ lane without `modules:`. See [Parallel Teams](Parallel-Teams.md). |
+| Frozen | `story/frozen-*`, `story/contract-*` | ✖ `frozen-changed`, `contract-changed`, `frozen-test-changed`, `frozen-test-missing`, `approved-via` (not `checkpoint` or `plan`). ▲ `frozen-unhashed`, `contract-unhashed`, `security-untested` (`security: true` past `ready` with no frozen tests). See [Frozen Intent and Guards](Frozen-Intent-and-Guards). |
+| Lanes, seams | `lanes/*`, `seams/*` | ✖ lanes but no `CONTRACTS.md` or `<E>-0`, two lanes own the same module, seam without a real-implementation owner or checkpoint. ▲ lane without `modules:`. See [Parallel Teams](Parallel-Teams). |
 | Decisions due | `decisions/*` | ✖ id not `R-<n>` or used twice, no `Decide by`, a decide-by story missing from an epic whose `stories.yaml` exists, an unknown epic. ▲ `decisions/unknown-story` (the epic has no story list yet), `decisions/overdue` (the story is under way and the row is `open`), `decisions/unproved` (story done, row only `decided`), `decisions/epic-level` (due by a whole epic whose stories exist), `decisions/exit-uncited` (an `exit` row the Exit criterion does not name), `decisions/outcome-vocab`. |
-| Decisions due (`--story`) | `decisions/open`, `decisions/uncited` | ✖ a row due before the story is still `open`; a `decided` or `proved` row that no numbered acceptance criterion of the story names (`accepted` needs none). `kiwa-build` stops and asks; `kiwa-loop` parks the story. See [kiwa-plan](kiwa-plan.md#decisions-due). |
+| Decisions due (`--story`) | `decisions/open`, `decisions/uncited` | ✖ a row due before the story is still `open`; a `decided` or `proved` row that no numbered acceptance criterion of the story names (`accepted` needs none). `kiwa-build` stops and asks; `kiwa-loop` parks the story. See [kiwa-plan](kiwa-plan#decisions-due). |
 | Document size | `spec/size`, `doc/log-size` | ▲ SPEC.md over its page cap, Decision Log over 40 entries. |
 | Claims | `claims/*` | ▲ claim on a `done` or unknown story. |
 | Trespass (`--story`) | `diff/*`, `story/baseline-unknown` | ✖ `diff/trespass`. ▲ `diff/no-git`; `baseline_commit` that is not a commit behind HEAD. |
@@ -78,7 +78,7 @@ node _kiwa/bin/kiwa.js next [--lane A] [--json]
 
 - `--lane <id>` keeps that lane plus `shared` stories. `--json` returns `inFlight`, `next`, `blocked`, `claimed`, `waiting`. Looks only at `active` epics. Exit 0.
 - `resume`: status `draft`, `ready`, `in-progress` or `in-review`.
-- `claimed`: a `todo` story that holds a [claim](Frozen-Intent-and-Guards.md#claims).
+- `claimed`: a `todo` story that holds a [claim](Frozen-Intent-and-Guards#claims).
 - `blocked`: shows `blocked_reason`.
 - `next`: the first `todo` story per lane, in `stories.yaml` order, whose `depends_on` are all `done` or `retired`. In an epic with lanes, only `<E>-0` is offered until it is done.
 
@@ -120,7 +120,7 @@ froze 1 test file(s) in plan/epics/E2-export/stories/E2-1-producer.md
 frozen plan/epics/E2-export/stories/E2-1-producer.md — sha256 ade316816a1c…, approved via plan
 ```
 
-**Called by:** `kiwa-build`, when the frozen block is approved (and again after an `intent_gap` is renegotiated), and after the `test` worker's tests are judged. Concepts and unlocking: [Frozen Intent and Guards](Frozen-Intent-and-Guards.md).
+**Called by:** `kiwa-build`, when the frozen block is approved (and again after an `intent_gap` is renegotiated), and after the `test` worker's tests are judged. Concepts and unlocking: [Frozen Intent and Guards](Frozen-Intent-and-Guards).
 
 ## `claim`
 
@@ -141,7 +141,7 @@ claimed: E2-1 → agent-a
 taken: E2-1 is claimed by agent-a since 2026-11-13T15:48:06.288Z
 ```
 
-**Called by:** `kiwa-build` before it builds, whenever more than one agent or person may build (always in `--auto`), and again at finish to release. How the lock works: [Frozen Intent and Guards](Frozen-Intent-and-Guards.md#claims).
+**Called by:** `kiwa-build` before it builds, whenever more than one agent or person may build (always in `--auto`), and again at finish to release. How the lock works: [Frozen Intent and Guards](Frozen-Intent-and-Guards#claims).
 
 ## `metrics`
 
@@ -162,13 +162,13 @@ E1 Foundation: 1/1 done · routes small 0 / full 1 · loops 1 (1 stories) · esc
   tokens: workers 120,000 (1 stories)
 ```
 
-Words outside the vocabulary count under `other`, and `check` warns `story/triage-vocab`. The words: [Review and Triage](Review-and-Triage.md).
+Words outside the vocabulary count under `other`, and `check` warns `story/triage-vocab`. The words: [Review and Triage](Review-and-Triage).
 
-**Called by:** `kiwa-change retro` (`--epic <E> --json`), and anyone comparing runs. See [Orchestrator and Cost Tiers](Orchestrator-and-Cost-Tiers.md).
+**Called by:** `kiwa-change retro` (`--epic <E> --json`), and anyone comparing runs. See [Orchestrator and Cost Tiers](Orchestrator-and-Cost-Tiers).
 
 ## See also
 
-- [Frozen Intent and Guards](Frozen-Intent-and-Guards.md): what `freeze`, `claim` and `check --story` protect.
-- [kiwa-build](kiwa-build.md): where the build calls each command.
-- [Artifacts and Layout](Artifacts-and-Layout.md): the tree and statuses `check` validates.
-- [CLI Installer](CLI-Installer.md): `install`, `scout`, `status`, `uninstall`.
+- [Frozen Intent and Guards](Frozen-Intent-and-Guards): what `freeze`, `claim` and `check --story` protect.
+- [kiwa-build](kiwa-build): where the build calls each command.
+- [Artifacts and Layout](Artifacts-and-Layout): the tree and statuses `check` validates.
+- [CLI Installer](CLI-Installer): `install`, `scout`, `status`, `uninstall`.

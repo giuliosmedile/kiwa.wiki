@@ -1,6 +1,6 @@
 **KIWA review runs blind lenses in parallel, then one orchestrator verifies every finding and routes it back to where the problem came from.**
 
-Invoke it with [kiwa-review](kiwa-review.md); build acts on the result in [kiwa-build](kiwa-build.md).
+Invoke it with [kiwa-review](kiwa-review); build acts on the result in [kiwa-build](kiwa-build).
 
 ```
 diff or planning doc, staged as a file
@@ -34,7 +34,7 @@ orchestrator: verify ─► grade ─► group ─► route ─► act and log
 
 - A reviewer gets its lens file, the content path, optional `also_consider` areas and the paths of the recorded decisions (SPEC Assumptions and Decision Log, epic and story decisions), which it must not re-argue as preferences. Story lines tagged `[ASSUMPTION]` are open to challenge, and a decision that produces a concrete wrong result is reported as `decision-conflict:` with the input and the wrong output. It never sees the build conversation, the implementer's report or other reviewers' findings. Edge-case also gets the claims path, unread until its instructions call for it.
 - All lenses launch in one turn. Triage starts only after all have reported.
-- Reviewers' severity labels are ignored: they lack the context to grade. A cheaper tier works because the orchestrator verifies each finding ([tiers](Orchestrator-and-Cost-Tiers.md)).
+- Reviewers' severity labels are ignored: they lack the context to grade. A cheaper tier works because the orchestrator verifies each finding ([tiers](Orchestrator-and-Cost-Tiers)).
 - No subagents: `kiwa-review` runs the lenses one after another in one session. `kiwa-build` writes the prompts to `plan/adhoc/review-prompts/` and halts so you can run them in separate sessions.
 
 ## When the security lens is added
@@ -52,7 +52,7 @@ A finding without evidence is a hunch, and a hunch costs the judge a check.
 
 ## Verify, then route
 
-Triage is the orchestrator's job, never a worker's. **Settled decisions first.** A decision is settled when a human has seen it: the SPEC's Assumptions and Decision Log, the epic's decisions, a story's frozen block. Not settled: the `[ASSUMPTION]` lines of a story frozen with `approved_via: plan`, which the orchestrator wrote during the build and no human saw ([Frozen Intent and Guards](Frozen-Intent-and-Guards.md#who-approved-it)).
+Triage is the orchestrator's job, never a worker's. **Settled decisions first.** A decision is settled when a human has seen it: the SPEC's Assumptions and Decision Log, the epic's decisions, a story's frozen block. Not settled: the `[ASSUMPTION]` lines of a story frozen with `approved_via: plan`, which the orchestrator wrote during the build and no human saw ([Frozen Intent and Guards](Frozen-Intent-and-Guards#who-approved-it)).
 
 - A finding that only re-argues a settled decision takes verdict `false`, route `reject`, evidence `decided: <where it is recorded>`, with no code reading.
 - A `decision-conflict:` finding, or one that names a concrete bad outcome the record does not mention: verify it like any other; if it is real, route it `intent_gap`, because the decision may be what is wrong.
@@ -78,7 +78,7 @@ Verification-gap findings are trusted as filed only when that reviewer ran at th
 
 | Route | Use when | Build does |
 |---|---|---|
-| `intent_gap` | The frozen intent is incomplete; the spec cannot settle it. | Revert code, ask the human, log old and new wording in the Spec Change Log, [renegotiate the frozen block](Frozen-Intent-and-Guards.md), re-plan. |
+| `intent_gap` | The frozen intent is incomplete; the spec cannot settle it. | Revert code, ask the human, log old and new wording in the Spec Change Log, [renegotiate the frozen block](Frozen-Intent-and-Guards), re-plan. |
 | `bad_spec` | The spec's approach was wrong; patching leaves incoherent code. | Write KEEP notes, revert, amend non-frozen sections, re-implement (one tier up on the first loopback). |
 | `amend` | The spec missed a case or rule; the approach holds. | Log it, add the rule, patch the code. No revert. |
 | `patch` | Trivial fix, no new public surface, no spec change. | One message to the implementer, then re-verify. |
@@ -87,7 +87,7 @@ Verification-gap findings are trusted as filed only when that reviewer ran at th
 
 Tie-breaks: ask "if I add this to the spec, does the existing code keep the right shape?" Yes is `amend`, no is `bad_spec`. Torn between `patch` and a spec route: take the spec route. Torn between `amend` and `bad_spec`: take `amend`, unless two or more findings share one approach-level cause. An all-`maybe-false` group is deferred only if it would be `medium` or `high` if true; if only `low`, reject.
 
-Deferred entries (`source`, `summary`, `evidence`) are append-only and never deduplicated. A summary starts with `agent-context:` when the fix would edit `CLAUDE.md`, `AGENTS.md` or rules; [`kiwa-change retro`](kiwa-change.md) turns those into proposed pitfalls.
+Deferred entries (`source`, `summary`, `evidence`) are append-only and never deduplicated. A summary starts with `agent-context:` when the fix would edit `CLAUDE.md`, `AGENTS.md` or rules; [`kiwa-change retro`](kiwa-change) turns those into proposed pitfalls.
 
 ## Loopbacks and escalation
 
@@ -95,7 +95,7 @@ Deferred entries (`source`, `summary`, `evidence`) are append-only and never ded
 - Each loopback increments `review_loops` in the spec. Past 3, build halts and escalates to the human. `amend` and `patch` do not count.
 - `--auto`: a halt becomes `status: blocked` plus `blocked_reason`.
 - Small route has no spec to loop through: `intent_gap` or `bad_spec` halts and asks; `amend` switches the story to `route: full`.
-- Worker tier escalation is in [Orchestrator and Cost Tiers](Orchestrator-and-Cost-Tiers.md).
+- Worker tier escalation is in [Orchestrator and Cost Tiers](Orchestrator-and-Cost-Tiers).
 
 ## The Review Triage Log
 
@@ -126,8 +126,8 @@ node _kiwa/bin/kiwa.js metrics [--epic E1] [--json]
 
 ## See also
 
-- [kiwa-review](kiwa-review.md): run a review on a diff, branch or planning doc.
-- [kiwa-build](kiwa-build.md): where the lenses run per story and routes are acted on.
-- [Frozen Intent and Guards](Frozen-Intent-and-Guards.md): why `intent_gap` reopens the frozen block.
-- [Orchestrator and Cost Tiers](Orchestrator-and-Cost-Tiers.md): reviewer tiers and escalation.
-- [CLI Plan Tooling](CLI-Plan-Tooling.md): `check` and `metrics` in full.
+- [kiwa-review](kiwa-review): run a review on a diff, branch or planning doc.
+- [kiwa-build](kiwa-build): where the lenses run per story and routes are acted on.
+- [Frozen Intent and Guards](Frozen-Intent-and-Guards): why `intent_gap` reopens the frozen block.
+- [Orchestrator and Cost Tiers](Orchestrator-and-Cost-Tiers): reviewer tiers and escalation.
+- [CLI Plan Tooling](CLI-Plan-Tooling): `check` and `metrics` in full.

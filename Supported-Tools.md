@@ -37,11 +37,11 @@ What basic means in practice:
 
 Six roles per tool: `scout`, `research`, `implement`, `test`, `review`, `check`. Each file starts with the same rule: do exactly the task in your prompt, never invoke skills, never spawn subagents, return text. When a role resolves to `inherit`, the `model` line is left out (OpenCode, Codex) or set to `inherit` (Claude Code, AGY).
 
-`scout`, `research`, `review` and `check` are read-only. Only Claude Code enforces it (`disallowedTools`). In Codex, OpenCode and AGY it is an instruction; Codex agents also inherit the parent sandbox, so the orchestrator checks `git status` after scout, review and check workers. Spawn order and escalation: [Orchestrator and Cost Tiers](Orchestrator-and-Cost-Tiers.md).
+`scout`, `research`, `review` and `check` are read-only. Only Claude Code enforces it (`disallowedTools`). In Codex, OpenCode and AGY it is an instruction; Codex agents also inherit the parent sandbox, so the orchestrator checks `git status` after scout, review and check workers. Spawn order and escalation: [Orchestrator and Cost Tiers](Orchestrator-and-Cost-Tiers).
 
 ## Tier values per tool
 
-Set under `orchestration.tiers.<tool>` (see [Configuration](Configuration.md)).
+Set under `orchestration.tiers.<tool>` (see [Configuration](Configuration)).
 
 | Tool | Value | Example | Checked at install |
 |---|---|---|---|
@@ -67,7 +67,7 @@ Set under `orchestration.tiers.<tool>` (see [Configuration](Configuration.md)).
 - The guard is on by default when Claude Code or Codex is selected. `--no-guard-hook` skips it. It blocks with exit code 2 and a message; if the script itself crashes, the edit is allowed.
 - Install merges into your existing `settings.json` or `hooks.json`, never duplicates, and uninstall removes only KIWA's entries. Invalid JSON in those files aborts the install unless you pass `--no-guard-hook`.
 - The Codex command is `node "$(git rev-parse --show-toplevel)/_kiwa/hooks/frozen-guard.js"` in a git repo, an absolute path otherwise.
-- What the guard protects: [Frozen Intent and Guards](Frozen-Intent-and-Guards.md).
+- What the guard protects: [Frozen Intent and Guards](Frozen-Intent-and-Guards).
 
 ## How scouting detects agents and models
 
@@ -82,7 +82,7 @@ Set under `orchestration.tiers.<tool>` (see [Configuration](Configuration.md)).
 | Gemini CLI | `gemini`, `~/.gemini` | `~/.gemini/settings.json` | none | `inherit` / `inherit` |
 | Cursor | `cursor-agent`, `~/.cursor` | not readable | none | `inherit` / `inherit` |
 
-Scouting warns about: `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` (forces one model on every subagent, so KIWA tiers are ignored); Bedrock or Vertex (aliases resolve to that provider's IDs); Codex sandbox inheritance and `[agents] enabled = false` (workers cannot spawn); AGY presets that may change. Command details: [CLI Installer](CLI-Installer.md#scout).
+Scouting warns about: `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` (forces one model on every subagent, so KIWA tiers are ignored); Bedrock or Vertex (aliases resolve to that provider's IDs); Codex sandbox inheritance and `[agents] enabled = false` (workers cannot spawn); AGY presets that may change. Command details: [CLI Installer](CLI-Installer#scout).
 
 ## The 48 targets
 
@@ -96,7 +96,7 @@ Sharing a folder means installing several tools writes the skills once. `cursor`
 
 ## See also
 
-- [CLI Installer](CLI-Installer.md) — `install`, `scout`, flags.
-- [Configuration](Configuration.md) — where tiers and roles are set and overridden.
-- [Orchestrator and Cost Tiers](Orchestrator-and-Cost-Tiers.md) — why tiers exist and how workers are spawned.
-- [Frozen Intent and Guards](Frozen-Intent-and-Guards.md) — what the guard hook enforces.
+- [CLI Installer](CLI-Installer) — `install`, `scout`, flags.
+- [Configuration](Configuration) — where tiers and roles are set and overridden.
+- [Orchestrator and Cost Tiers](Orchestrator-and-Cost-Tiers) — why tiers exist and how workers are spawned.
+- [Frozen Intent and Guards](Frozen-Intent-and-Guards) — what the guard hook enforces.

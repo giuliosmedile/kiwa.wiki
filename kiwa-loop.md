@@ -41,7 +41,7 @@ It stops, naming the failing line, unless all of these pass. The plan CLI is req
 | P3 | `loop.verify` commands, once | set, and all exit 0. A red baseline would blame every story. Unset passes only with `--allow-no-verify` |
 | P4 | `next --json` | something to do: a `next` entry, or an `inFlight` story this loop claimed |
 
-It also reports, without refusing, whether the [guard hook](Frozen-Intent-and-Guards.md) is registered.
+It also reports, without refusing, whether the [guard hook](Frozen-Intent-and-Guards) is registered.
 
 ## Claims and resuming
 
@@ -108,7 +108,7 @@ guard: on · verify: loop.verify · unverified: —
 Next: kiwa-build E2-5 to resolve
 ```
 
-Cost and review quality across the epic: `kiwa metrics --epic E2` ([CLI Plan Tooling](CLI-Plan-Tooling.md)).
+Cost and review quality across the epic: `kiwa metrics --epic E2` ([CLI Plan Tooling](CLI-Plan-Tooling)).
 
 ## Compared with `bmad-loop`
 
@@ -129,7 +129,7 @@ Cost and review quality across the epic: `kiwa metrics --epic E2` ([CLI Plan Too
 
 ## See also
 
-- [kiwa-build](kiwa-build.md): the `--auto` run the loop drives.
-- [Frozen Intent and Guards](Frozen-Intent-and-Guards.md): the hashes and the hook the gates rely on.
-- [CLI Plan Tooling](CLI-Plan-Tooling.md): `check`, `next`, `claim`, `metrics`.
-- [Parallel Teams](Parallel-Teams.md): one loop per lane.
+- [kiwa-build](kiwa-build): the `--auto` run the loop drives.
+- [Frozen Intent and Guards](Frozen-Intent-and-Guards): the hashes and the hook the gates rely on.
+- [CLI Plan Tooling](CLI-Plan-Tooling): `check`, `next`, `claim`, `metrics`.
+- [Parallel Teams](Parallel-Teams): one loop per lane.

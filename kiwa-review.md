@@ -1,6 +1,6 @@
 **`kiwa-review` runs independent reviewers on a diff, a branch or a planning doc, checks every finding itself, and reports only what is real.**
 
-It runs only when you ask. The skill triggers on the word "review" and must never run uninvited, including on edits the agent just made. The model behind it (lenses, triage, routes) is on [Review and Triage](Review-and-Triage.md).
+It runs only when you ask. The skill triggers on the word "review" and must never run uninvited, including on edits the agent just made. The model behind it (lenses, triage, routes) is on [Review and Triage](Review-and-Triage).
 
 ## Invoke it
 
@@ -64,7 +64,7 @@ For planning docs the verdict is `ready`, `ready with fixes` or `not ready`, and
 
 ## Fixing
 
-The skill offers to fix. On yes, it applies patch-grade fixes directly. Anything larger becomes a [`kiwa-build`](kiwa-build.md) intent or a deferred entry. The Review Triage Log table lives in a build spec, so a standalone review reports counts instead.
+The skill offers to fix. On yes, it applies patch-grade fixes directly. Anything larger becomes a [`kiwa-build`](kiwa-build) intent or a deferred entry. The Review Triage Log table lives in a build spec, so a standalone review reports counts instead.
 
 ## How build reuses it
 
@@ -80,8 +80,8 @@ The skill offers to fix. On yes, it applies patch-grade fixes directly. Anything
 
 ## See also
 
-- [Review and Triage](Review-and-Triage.md): lenses, evidence rule, routes, loopbacks, log format.
-- [kiwa-build](kiwa-build.md): the build step that reviews each feature once, at its final story.
-- [Orchestrator and Cost Tiers](Orchestrator-and-Cost-Tiers.md): which tier the `review` and `check` workers run on.
-- [Supported Tools](Supported-Tools.md): which tools give blind parallel review and which fall back to one session.
-- [KISS Style](KISS-Style.md): the reply shape and the over-engineering rules reviewers enforce.
+- [Review and Triage](Review-and-Triage): lenses, evidence rule, routes, loopbacks, log format.
+- [kiwa-build](kiwa-build): the build step that reviews each feature once, at its final story.
+- [Orchestrator and Cost Tiers](Orchestrator-and-Cost-Tiers): which tier the `review` and `check` workers run on.
+- [Supported Tools](Supported-Tools): which tools give blind parallel review and which fall back to one session.
+- [KISS Style](KISS-Style): the reply shape and the over-engineering rules reviewers enforce.

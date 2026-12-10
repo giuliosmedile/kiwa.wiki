@@ -1,6 +1,6 @@
 **KIWA 0.8.0 was tested against BMAD 6.12.4 on three features of one real project: the quality was the same, KIWA cost 1.65 to 2.85 times as much, and the pre-set rule gave "inconclusive". KIWA 0.10.2, with the cheap profile, was then tested on a fourth feature (two runs per method, arm order alternated, new hidden tests): it cost 59% as much and took 64% of the time, the hidden tests could not tell the two apart again, and a blind judge preferred BMAD in all four readings. The rule again gave "inconclusive".**
 
-The question was the one in [KIWA vs BMAD](KIWA-vs-BMAD.md): does KIWA match BMAD's quality for less cost and less of your time? This page reports the answer so far, how far it can be trusted, and what is still unknown.
+The question was the one in [KIWA vs BMAD](KIWA-vs-BMAD): does KIWA match BMAD's quality for less cost and less of your time? This page reports the answer so far, how far it can be trusted, and what is still unknown.
 
 ## Where things stand
 
@@ -86,7 +86,7 @@ All of it is in the build and the review: outside them, the two methods cost the
 
 ## From the measurements to `kiwa-lite`
 
-`kiwa-lite` is what KIWA looked like after asking which of those costs could go without removing a check. It is written down as the *cheap profile* in KIWA 0.9.0 ([The KIWA Process](The-KIWA-Process.md), [kiwa-kit](kiwa-kit.md)):
+`kiwa-lite` is what KIWA looked like after asking which of those costs could go without removing a check. It is written down as the *cheap profile* in KIWA 0.9.0 ([The KIWA Process](The-KIWA-Process), [kiwa-kit](kiwa-kit)):
 
 - a spec of at most three capabilities and nothing irreversible becomes **one epic and one feature story**, with no team question;
 - the build and the retro run on a **mid-tier session** instead of the top tier;
@@ -133,7 +133,7 @@ The B failure had a mechanical cause: `kiwa-build` treated everything in a story
 - `freeze` also hashes the frontmatter fields that change what the build must do (`caps`, `rules`, `seams`, `checkpoint`, `security`, `frozen_tests`, `approved_via`), and the guard refuses a rewrite of `baseline_commit`;
 - `kiwa-loop` refuses to start without `loop.verify` unless told `--allow-no-verify`.
 
-None of this has been measured yet. See [Frozen Intent and Guards](Frozen-Intent-and-Guards.md) and [Review and Triage](Review-and-Triage.md).
+None of this has been measured yet. See [Frozen Intent and Guards](Frozen-Intent-and-Guards) and [Review and Triage](Review-and-Triage).
 
 ## The feature D series (KIWA 0.10.2)
 
@@ -179,7 +179,7 @@ Limits specific to this series: the operator differed in run 2 (an agent answere
 
 ## See also
 
-- [KIWA vs BMAD](KIWA-vs-BMAD.md): how the two methods map to each other, and the protocol this experiment followed
-- [The KIWA Process](The-KIWA-Process.md): the flow, including the cheap profile
-- [Orchestrator and Cost Tiers](Orchestrator-and-Cost-Tiers.md): why the session model matters for cost
-- [Review and Triage](Review-and-Triage.md): the review model that was measured
+- [KIWA vs BMAD](KIWA-vs-BMAD): how the two methods map to each other, and the protocol this experiment followed
+- [The KIWA Process](The-KIWA-Process): the flow, including the cheap profile
+- [Orchestrator and Cost Tiers](Orchestrator-and-Cost-Tiers): why the session model matters for cost
+- [Review and Triage](Review-and-Triage): the review model that was measured

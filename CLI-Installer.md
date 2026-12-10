@@ -1,6 +1,6 @@
 **`npx kiwa-cli` installs KIWA into a project, scouts your coding agents, and keeps the install in sync.**
 
-Package `kiwa` 0.10.2 (binaries `kiwa` and `kiwa`, Node >= 20.19). Install with `npx kiwa-cli install`. From a clone, run `npm pack` in `kiwa/`, then `npx --package=./kiwa-0.10.2.tgz kiwa install`. First run: [Getting Started](Getting-Started.md). The same binary also has the plan commands (`check`, `next`, `freeze`, `claim`, `metrics`): see [CLI Plan Tooling](CLI-Plan-Tooling.md).
+Package `kiwa` 0.10.2 (binaries `kiwa` and `kiwa`, Node >= 20.19). Install with `npx kiwa-cli install`. From a clone, run `npm pack` in `kiwa/`, then `npx --package=./kiwa-0.10.2.tgz kiwa install`. First run: [Getting Started](Getting-Started). The same binary also has the plan commands (`check`, `next`, `freeze`, `claim`, `metrics`): see [CLI Plan Tooling](CLI-Plan-Tooling).
 
 | Command | Does | Writes files? |
 |---|---|---|
@@ -32,7 +32,7 @@ npx kiwa-cli install [options]
 | `--git-hook` | Add a git pre-commit hook that runs `check`. |
 | `-y, --yes` | Accept defaults, no prompts. |
 
-`--set` keys: `style=standard` or `kiwa.style=standard`, `prose=ste80` or `kiwa.prose=ste80`, `core.project_name=shop`, `orchestration.tiers.claude-code.low=haiku`, `orchestration.roles.review=top`, `orchestration.escalate=false`. Unknown key: error. All keys: [Configuration](Configuration.md).
+`--set` keys: `style=standard` or `kiwa.style=standard`, `prose=ste80` or `kiwa.prose=ste80`, `core.project_name=shop`, `orchestration.tiers.claude-code.low=haiku`, `orchestration.roles.review=top`, `orchestration.escalate=false`. Unknown key: error. All keys: [Configuration](Configuration).
 
 The run is interactive only when `--yes` is absent and stdin is a terminal. Pipes and CI run non-interactively.
 
@@ -43,7 +43,7 @@ The run is interactive only when `--yes` is absent and stdin is a terminal. Pipe
 3. **Tools:** `--tools`, else the previous install's tools, else detected ones. Interactive: a picker with preferred and detected tools first.
 4. **Questions** from `module.yaml` (name, project, languages, folders, style). A flag answers its question. Quick-update and `--yes` use the previous answer or the default.
 5. **Tiers** per tool: the scout suggestion, or your earlier choice. Interactive: you pick the mid and low model for each tool that supports it, then answer "Run reviewers on the session model instead of the mid tier?"
-6. **Hooks:** confirm the guard hook (Claude Code, Codex) and the git pre-commit hook. A notice follows if you picked a basic tool ([Supported Tools](Supported-Tools.md)).
+6. **Hooks:** confirm the guard hook (Claude Code, Codex) and the git pre-commit hook. A notice follows if you picked a basic tool ([Supported Tools](Supported-Tools)).
 7. **Write:** back up edited files, delete files KIWA no longer owns, write everything, merge hooks, write manifests.
 
 A bad tier value (a Codex effort or an AGY preset that does not exist) fails before any file is touched.
@@ -121,7 +121,7 @@ npx kiwa-cli scout [--directory <path>] [--json] [--no-models]
 | `--json` | Print the full result as JSON (found, version, session model, models, suggestion, warnings). |
 | `--no-models` | Skip listing models (skips the `opencode models` call). |
 
-Read-only: it checks `PATH` and config folders, runs `<tool> --version`, and for OpenCode `opencode models`. It writes nothing. Output is a table (tool, found, session model, per-subagent model support, suggested mid and low), then per tool the reason for the suggestion and a few reachable models, then `Apply with: npx kiwa-cli install`. How each tool is detected and tiers are suggested: [Supported Tools](Supported-Tools.md#how-scouting-detects-agents-and-models).
+Read-only: it checks `PATH` and config folders, runs `<tool> --version`, and for OpenCode `opencode models`. It writes nothing. Output is a table (tool, found, session model, per-subagent model support, suggested mid and low), then per tool the reason for the suggestion and a few reachable models, then `Apply with: npx kiwa-cli install`. How each tool is detected and tiers are suggested: [Supported Tools](Supported-Tools#how-scouting-detects-agents-and-models).
 
 ## status
 
@@ -164,7 +164,7 @@ Uninstall does not back up files you edited, and it deletes `_kiwa/_backups/`. C
 
 ## See also
 
-- [Getting Started](Getting-Started.md) — first install and first run.
-- [Configuration](Configuration.md) — every key, overrides, manifests.
-- [Supported Tools](Supported-Tools.md) — full vs basic, role agents, hooks per tool.
-- [CLI Plan Tooling](CLI-Plan-Tooling.md) — the `check`, `next`, `freeze`, `claim`, `metrics` commands.
+- [Getting Started](Getting-Started) — first install and first run.
+- [Configuration](Configuration) — every key, overrides, manifests.
+- [Supported Tools](Supported-Tools) — full vs basic, role agents, hooks per tool.
+- [CLI Plan Tooling](CLI-Plan-Tooling) — the `check`, `next`, `freeze`, `claim`, `metrics` commands.
